@@ -460,8 +460,6 @@ public class RubyDate extends RubyObject {
             case 0: return civil(context, self);
             case 1: return civil(context, self, args[0]);
             case 2: return civil(context, self, args[0], args[1]);
-            // besides the above note on send ^^
-            // interpreter does not have a ThreeOperandArgNoBlockCallInstr thus routes 3 args as args[] here
             case 3: return civil(context, self, args[0], args[1], args[2]);
         }
 
