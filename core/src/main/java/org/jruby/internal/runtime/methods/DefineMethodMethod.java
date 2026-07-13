@@ -26,6 +26,12 @@ public class DefineMethodMethod extends MixedModeIRMethod {
         return capturedBlock;
     }
 
+    // stays in the dispatch path (jitted too): the call overrides substitute the captured block
+    @Override
+    public DynamicMethod getMethodForCaching() {
+        return this;
+    }
+
     @Override
     public IRubyObject call(ThreadContext context, IRubyObject self, RubyModule clazz, String name, IRubyObject[] args, Block block) {
         return super.call(context, self, clazz, name, args, capturedBlock);
