@@ -47,7 +47,7 @@ import org.jruby.util.log.LoggerFactory;
 
 import static org.jruby.runtime.Helpers.arrayOf;
 
-public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<DynamicMethod> {
+public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<DynamicMethod>, CacheableMethod {
     private static final Logger LOG = LoggerFactory.getLogger(MixedModeIRMethod.class);
 
     private boolean displayedCFG = false; // FIXME: Remove when we find nicer way of logging CFG
@@ -64,6 +64,14 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
 
     public DynamicMethod getActualMethod() {
         return actualMethod;
+    }
+
+    // call sites cache the jitted method to skip this wrapper, the method table keeps the wrapper (visibility
+    // changes, identity and re-optimization go through it) and completeBuild invalidates the caches
+    @Override
+    public DynamicMethod getMethodForCaching() {
+        DynamicMethod actual = actualMethod;
+        return actual != null ? actual : this;
     }
 
     public void reset() {
