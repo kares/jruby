@@ -45,6 +45,8 @@ import org.jruby.runtime.builtin.IRubyObject;
 import org.jruby.util.log.Logger;
 import org.jruby.util.log.LoggerFactory;
 
+import static org.jruby.runtime.Helpers.arrayOf;
+
 public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<DynamicMethod> {
     private static final Logger LOG = LoggerFactory.getLogger(MixedModeIRMethod.class);
 
@@ -105,6 +107,18 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
         return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, args, block);
     }
 
+    @Override
+    public IRubyObject call(ThreadContext context, IRubyObject self, RubyModule clazz, String name, IRubyObject[] args) {
+        prepareCall(context);
+
+        DynamicMethod jittedMethod = actualMethod;
+        if (jittedMethod != null) {
+            return jittedMethod.call(context, self, clazz, name, args);
+        }
+
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, args, Block.NULL_BLOCK);
+    }
+
     private IRubyObject INTERPRET_METHOD(ThreadContext context, InterpreterContext ic, RubyModule implClass,
             IRubyObject self, String name, IRubyObject[] args, Block block) {
         try {
@@ -134,27 +148,19 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
             return jittedMethod.call(context, self, clazz, name, block);
         }
 
-        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, block);
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, IRubyObject.NULL_ARRAY, block);
     }
 
-    private IRubyObject INTERPRET_METHOD(ThreadContext context, InterpreterContext ic, RubyModule implClass,
-            IRubyObject self, String name, Block block) {
-        try {
-            ThreadContext.pushBacktrace(context, name, ic.getFileName(), ic.getLine());
+    @Override
+    public IRubyObject call(ThreadContext context, IRubyObject self, RubyModule clazz, String name) {
+        prepareCall(context);
 
-            if (ic.hasExplicitCallProtocol()) {
-                return ic.getEngine().interpret(context, null, self, ic, implClass, name, block);
-            } else {
-                try {
-                    this.pre(ic, context, self, name, block, implClass);
-                    return ic.getEngine().interpret(context, null, self, ic, implClass, name, block);
-                } finally {
-                    this.post(ic, context);
-                }
-            }
-        } finally {
-            ThreadContext.popBacktrace(context);
+        DynamicMethod jittedMethod = actualMethod;
+        if (jittedMethod != null) {
+            return jittedMethod.call(context, self, clazz, name);
         }
+
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, IRubyObject.NULL_ARRAY, Block.NULL_BLOCK);
     }
 
     @Override
@@ -167,27 +173,19 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
             return jittedMethod.call(context, self, clazz, name, arg0, block);
         }
 
-        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arg0, block);
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arrayOf(arg0), block);
     }
 
-    private IRubyObject INTERPRET_METHOD(ThreadContext context, InterpreterContext ic, RubyModule implClass,
-            IRubyObject self, String name, IRubyObject arg1, Block block) {
-        try {
-            ThreadContext.pushBacktrace(context, name, ic.getFileName(), ic.getLine());
+    @Override
+    public IRubyObject call(ThreadContext context, IRubyObject self, RubyModule clazz, String name, IRubyObject arg0) {
+        prepareCall(context);
 
-            if (ic.hasExplicitCallProtocol()) {
-                return ic.getEngine().interpret(context, null, self, ic, implClass, name, arg1, block);
-            } else {
-                try {
-                    this.pre(ic, context, self, name, block, implClass);
-                    return ic.getEngine().interpret(context, null, self, ic, implClass, name, arg1, block);
-                } finally {
-                    this.post(ic, context);
-                }
-            }
-        } finally {
-            ThreadContext.popBacktrace(context);
+        DynamicMethod jittedMethod = actualMethod;
+        if (jittedMethod != null) {
+            return jittedMethod.call(context, self, clazz, name, arg0);
         }
+
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arrayOf(arg0), Block.NULL_BLOCK);
     }
 
     @Override
@@ -200,27 +198,20 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
             return jittedMethod.call(context, self, clazz, name, arg0, arg1, block);
         }
 
-        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arg0, arg1, block);
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arrayOf(arg0, arg1), block);
     }
 
-    private IRubyObject INTERPRET_METHOD(ThreadContext context, InterpreterContext ic, RubyModule implClass,
-            IRubyObject self, String name, IRubyObject arg1, IRubyObject arg2, Block block) {
-        try {
-            ThreadContext.pushBacktrace(context, name, ic.getFileName(), ic.getLine());
+    @Override
+    public IRubyObject call(ThreadContext context, IRubyObject self, RubyModule clazz, String name, IRubyObject arg0,
+            IRubyObject arg1) {
+        prepareCall(context);
 
-            if (ic.hasExplicitCallProtocol()) {
-                return ic.getEngine().interpret(context, null, self, ic, implClass, name, arg1, arg2, block);
-            } else {
-                try {
-                    this.pre(ic, context, self, name, block, implClass);
-                    return ic.getEngine().interpret(context, null, self, ic, implClass, name, arg1, arg2, block);
-                } finally {
-                    this.post(ic, context);
-                }
-            }
-        } finally {
-            ThreadContext.popBacktrace(context);
+        DynamicMethod jittedMethod = actualMethod;
+        if (jittedMethod != null) {
+            return jittedMethod.call(context, self, clazz, name, arg0, arg1);
         }
+
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arrayOf(arg0, arg1), Block.NULL_BLOCK);
     }
 
     @Override
@@ -233,28 +224,20 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
             return jittedMethod.call(context, self, clazz, name, arg0, arg1, arg2, block);
         }
 
-        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arg0, arg1, arg2, block);
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arrayOf(arg0, arg1, arg2), block);
     }
 
-    private IRubyObject INTERPRET_METHOD(ThreadContext context, InterpreterContext ic, RubyModule implClass,
-            IRubyObject self, String name, IRubyObject arg1, IRubyObject arg2, IRubyObject arg3, Block block) {
-        try {
-            ThreadContext.pushBacktrace(context, name, ic.getFileName(), ic.getLine());
+    @Override
+    public IRubyObject call(ThreadContext context, IRubyObject self, RubyModule clazz, String name, IRubyObject arg0,
+            IRubyObject arg1, IRubyObject arg2) {
+        prepareCall(context);
 
-            if (ic.hasExplicitCallProtocol()) {
-                return ic.getEngine().interpret(context, null, self, ic, implClass, name, arg1, arg2, arg3, block);
-            } else {
-                try {
-                    this.pre(ic, context, self, name, block, implClass);
-                    return ic.getEngine().interpret(context, null, self, ic, implClass, name, arg1, arg2, arg3, block);
-                } finally {
-                    this.post(ic, context);
-                }
-            }
-        } finally {
-            ThreadContext.popBacktrace(context);
+        DynamicMethod jittedMethod = actualMethod;
+        if (jittedMethod != null) {
+            return jittedMethod.call(context, self, clazz, name, arg0, arg1, arg2);
         }
 
+        return INTERPRET_METHOD(context, ensureInstrsReady(), clazz, self, name, arrayOf(arg0, arg1, arg2), Block.NULL_BLOCK);
     }
 
     @Override
