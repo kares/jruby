@@ -73,6 +73,11 @@ public class WrappedIRClosure extends Operand {
     @Override
     public Object retrieve(ThreadContext context, IRubyObject self, StaticScope currScope, DynamicScope currDynScope, Object[] temp) {
         BlockBody body = closure.getBlockBody();
+        // hand out the jitted body once there is one: yields skip the wrapper and indy yield sites can bind it
+        if (body instanceof MixedModeIRBlockBody mixed) {
+            BlockBody jittedBody = mixed.getJittedBody();
+            if (jittedBody != null) body = jittedBody;
+        }
         closure.getStaticScope().determineModule();
 
         // In non-inlining scenarios, this.self will always be %self.
