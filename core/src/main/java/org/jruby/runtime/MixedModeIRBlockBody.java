@@ -28,7 +28,8 @@ public class MixedModeIRBlockBody extends CompilableIRBlockBody<CompiledIRBlockB
 
     @Override
     public boolean canCallDirect() {
-        return jittedBody != null || (interpreterContext != null && interpreterContext.hasExplicitCallProtocol());
+        // interpreterContext is always the startup one (no explicit call protocol)
+        return jittedBody != null;
     }
 
     @Override
