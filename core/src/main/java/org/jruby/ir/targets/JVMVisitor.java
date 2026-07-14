@@ -540,26 +540,30 @@ public class JVMVisitor extends IRVisitor {
 
         context.setBaseName(name);
 
-        if (closure.getSignature().isOneArgument() && !closure.getSignature().hasKwargs()
-            && closure.getStaticScope().getSignature() != null && closure.getStaticScope().getSignature().required() == 1) {
-            // same as emitWithSignatures for methods: body compiles once with a scalar argument,
-            // plus a variable-arity wrapper doing block arg adaptation and unpacking args array
+        String variableName = emitClosureBody(closure, name, true);
+        if (!variableName.equals(name)) {
             context.setSpecificName(name);
-            emitScope(closure, name, CLOSURE_SIGNATURE_1_ARG, true, true);
             context.addNativeSignature(1, CLOSURE_SIGNATURE_1_ARG.type());
-
-            String variableName = name + JavaNameMangler.VARARGS_MARKER;
-            context.setVariableName(variableName);
-            emitVarargsBlockWrapper(closure, variableName, name);
-            context.addNativeSignature(-1, CLOSURE_SIGNATURE.type());
-        } else {
-            context.setVariableName(name);
-            emitScope(closure, name, CLOSURE_SIGNATURE, false, true);
-            context.addNativeSignature(-1, CLOSURE_SIGNATURE.type());
         }
+        context.setVariableName(variableName);
+        context.addNativeSignature(-1, CLOSURE_SIGNATURE.type());
 
         jvm.cls().visitEnd();
         jvm.popclass();
+    }
+
+    // like emitWithSignatures: a single-argument block compiles a scalar body under name (owning its scope field)
+    // plus a variable-arity wrapper, returns the name of the variable-arity entry
+    private String emitClosureBody(IRClosure closure, String name, boolean print) {
+        if (!closureUsesOneArgEntry(closure)) {
+            emitScope(closure, name, CLOSURE_SIGNATURE, false, print);
+            return name;
+        }
+
+        emitScope(closure, name, CLOSURE_SIGNATURE_1_ARG, true, print);
+        String variableName = name + JavaNameMangler.VARARGS_MARKER;
+        emitVarargsBlockWrapper(closure, variableName, name);
+        return variableName;
     }
 
     /**
@@ -656,22 +660,31 @@ public class JVMVisitor extends IRVisitor {
         }
     }
 
+    // must match AddCallProtocolInstructions' PrepareSingleBlockArgInstr condition (a no-op for exactly one
+    // argument), pushmethod takes the specific arity from the static scope's signature
+    private static boolean closureUsesOneArgEntry(IRClosure closure) {
+        org.jruby.runtime.Signature signature = closure.getSignature();
+        return signature.isOneArgument() && !signature.hasKwargs()
+                && closure.getStaticScope().getSignature() != null && closure.getStaticScope().getSignature().required() == 1;
+    }
+
     protected Handle emitClosure(IRClosure closure, boolean print) {
         /* Compile the closure like a method */
         String name = JavaNameMangler.encodeNumberedScopeForBacktrace(closure, methodIndex++);
 
-        emitScope(closure, name, CLOSURE_SIGNATURE, false, print);
+        String variableName = emitClosureBody(closure, name, print);
+        if (!variableName.equals(name)) closuresOneArgMap.put(closure, closureHandle(name, CLOSURE_SIGNATURE_1_ARG));
 
-        Handle handle = new Handle(
-                Opcodes.H_INVOKESTATIC,
-                jvm.classData().clsName,
-                name,
-                sig(CLOSURE_SIGNATURE.type().returnType(), CLOSURE_SIGNATURE.type().parameterArray()),
-                false);
+        Handle handle = closureHandle(variableName, CLOSURE_SIGNATURE);
 
         closuresMap.put(closure, handle);
 
         return handle;
+    }
+
+    private Handle closureHandle(String name, Signature signature) {
+        return new Handle(Opcodes.H_INVOKESTATIC, jvm.classData().clsName, name,
+                sig(signature.type().returnType(), signature.type().parameterArray()), false);
     }
 
     protected Handle emitModuleBody(IRModuleBody method) {
@@ -3283,7 +3296,7 @@ public class JVMVisitor extends IRVisitor {
         visit(closure.getSelf());
         jvmLoadLocal(DYNAMIC_SCOPE);
 
-        jvmMethod().getBlockCompiler().prepareBlock(closure, parentScopeField(closure), closuresMap.get(closure), closure.getFile(), closure.getLine(),
+        jvmMethod().getBlockCompiler().prepareBlock(closure, parentScopeField(closure), closuresMap.get(closure), closuresOneArgMap.get(closure), closure.getFile(), closure.getLine(),
                 ArgumentDescriptor.encode(closure.getArgumentDescriptors()), closure.getSignature());
     }
 
@@ -3319,6 +3332,8 @@ public class JVMVisitor extends IRVisitor {
     private final Ruby runtime;
     private int methodIndex;
     private final Map<IRClosure, Handle> closuresMap = new HashMap<>();
+    // scalar entries of single-argument closures
+    private final Map<IRClosure, Handle> closuresOneArgMap = new HashMap<>();
     final Map<String, StaticScope> staticScopeMap = new HashMap<>();
     final Map<StaticScope, String> scopeFieldMap = new HashMap<>();
     final Map<String, String> staticScopeDescriptorMap = new HashMap<>();

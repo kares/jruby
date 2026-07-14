@@ -27,7 +27,7 @@ public class NormalBlockCompiler implements BlockCompiler {
     }
 
     @Override
-    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle, String file, int line, String encodedArgumentDescriptors, org.jruby.runtime.Signature signature) {
+    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle, Handle oneArgHandle, String file, int line, String encodedArgumentDescriptors, org.jruby.runtime.Signature signature) {
         // FIXME: too much bytecode
         String cacheField = "blockBody" + compiler.getClassData().cacheFieldCount.getAndIncrement();
         Label done = new Label();
@@ -42,13 +42,18 @@ public class NormalBlockCompiler implements BlockCompiler {
             compiler.adapter.dup();
 
             compiler.adapter.ldc(handle);
-            compiler.getStaticScope(handle.getName() + "_StaticScope");
+            if (oneArgHandle != null) {
+                compiler.adapter.ldc(oneArgHandle);
+            } else {
+                compiler.adapter.aconst_null();
+            }
+            compiler.getStaticScope(BlockCompiler.scopeField(handle, oneArgHandle));
             compiler.adapter.ldc(file);
             compiler.adapter.ldc(line);
             compiler.adapter.ldc(encodedArgumentDescriptors);
             compiler.adapter.ldc(signature.encode());
 
-            compiler.adapter.invokespecial(p(CompiledIRBlockBody.class), "<init>", sig(void.class, java.lang.invoke.MethodHandle.class, StaticScope.class, String.class, int.class, String.class, long.class));
+            compiler.adapter.invokespecial(p(CompiledIRBlockBody.class), "<init>", sig(void.class, java.lang.invoke.MethodHandle.class, java.lang.invoke.MethodHandle.class, StaticScope.class, String.class, int.class, String.class, long.class));
             compiler.adapter.dup();
             compiler.adapter.putstatic(clsName, cacheField, ci(CompiledIRBlockBody.class));
         }

@@ -23,10 +23,10 @@ public class IndyBlockCompiler implements BlockCompiler {
     }
 
     @Override
-    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle, String file, int line, String encodedArgumentDescriptors, org.jruby.runtime.Signature signature) {
+    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle, Handle oneArgHandle, String file, int line, String encodedArgumentDescriptors, org.jruby.runtime.Signature signature) {
         String className = compiler.getClassData().clsName;
 
-        String scopeField = handle.getName() + "_StaticScope";
+        String scopeField = BlockCompiler.scopeField(handle, oneArgHandle);
         Handle scopeHandle = new Handle(
                 Opcodes.H_GETSTATIC,
                 className,
@@ -48,7 +48,12 @@ public class IndyBlockCompiler implements BlockCompiler {
         String scopeDescriptor = Helpers.describeScope(closure.getStaticScope());
 
         long encodedSignature = signature.encode();
-        compiler.adapter.invokedynamic(handle.getName(), sig(Block.class, ThreadContext.class, IRubyObject.class, DynamicScope.class),
-                ConstructBlockBootstrap.PREPARE_BLOCK_BOOTSTRAP, handle, scopeHandle, setScopeHandle, parentScopeHandle, scopeDescriptor, encodedSignature, file, line, encodedArgumentDescriptors);
+        if (oneArgHandle != null) {
+            compiler.adapter.invokedynamic(handle.getName(), sig(Block.class, ThreadContext.class, IRubyObject.class, DynamicScope.class),
+                    ConstructBlockBootstrap.PREPARE_BLOCK_1_ARG_BOOTSTRAP, handle, oneArgHandle, scopeHandle, setScopeHandle, parentScopeHandle, scopeDescriptor, encodedSignature, file, line, encodedArgumentDescriptors);
+        } else {
+            compiler.adapter.invokedynamic(handle.getName(), sig(Block.class, ThreadContext.class, IRubyObject.class, DynamicScope.class),
+                    ConstructBlockBootstrap.PREPARE_BLOCK_BOOTSTRAP, handle, scopeHandle, setScopeHandle, parentScopeHandle, scopeDescriptor, encodedSignature, file, line, encodedArgumentDescriptors);
+        }
     }
 }

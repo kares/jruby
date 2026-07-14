@@ -40,8 +40,25 @@ public class ConstructBlockBootstrap {
                     String.class, int.class, String.class),
             false);
 
+    // for blocks with a scalar (single-argument) entry
+    public static final Handle PREPARE_BLOCK_1_ARG_BOOTSTRAP = new Handle(
+            Opcodes.H_INVOKESTATIC,
+            p(ConstructBlockBootstrap.class),
+            "prepareBlock",
+            sig(CallSite.class, MethodHandles.Lookup.class, String.class,
+                    MethodType.class, MethodHandle.class, MethodHandle.class, MethodHandle.class, MethodHandle.class, MethodHandle.class, String.class, long.class,
+                    String.class, int.class, String.class),
+            false);
+
     public static CallSite prepareBlock(MethodHandles.Lookup lookup, String name, MethodType type,
                                         MethodHandle bodyHandle, MethodHandle scopeHandle, MethodHandle setScopeHandle, MethodHandle parentHandle, String scopeDescriptor, long encodedSignature,
+                                        String file, int line, String encodedArgumentDescriptors
+                                        ) throws Throwable {
+        return prepareBlock(lookup, name, type, bodyHandle, null, scopeHandle, setScopeHandle, parentHandle, scopeDescriptor, encodedSignature, file, line, encodedArgumentDescriptors);
+    }
+
+    public static CallSite prepareBlock(MethodHandles.Lookup lookup, String name, MethodType type,
+                                        MethodHandle bodyHandle, MethodHandle oneValueBodyHandle, MethodHandle scopeHandle, MethodHandle setScopeHandle, MethodHandle parentHandle, String scopeDescriptor, long encodedSignature,
                                         String file, int line, String encodedArgumentDescriptors
                                         ) throws Throwable {
         StaticScope staticScope = (StaticScope) scopeHandle.invokeExact();
@@ -51,7 +68,7 @@ public class ConstructBlockBootstrap {
             setScopeHandle.invokeExact(staticScope);
         }
 
-        CompiledIRBlockBody body = new CompiledIRBlockBody(bodyHandle, staticScope, file, line, encodedArgumentDescriptors, encodedSignature);
+        CompiledIRBlockBody body = new CompiledIRBlockBody(bodyHandle, oneValueBodyHandle, staticScope, file, line, encodedArgumentDescriptors, encodedSignature);
 
         Binder binder = Binder.from(type);
 
