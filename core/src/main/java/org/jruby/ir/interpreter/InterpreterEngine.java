@@ -44,7 +44,9 @@ import org.jruby.ir.instructions.specialized.OneOperandArgBlockCallInstr;
 import org.jruby.ir.instructions.specialized.OneOperandArgNoBlockCallInstr;
 import org.jruby.ir.instructions.specialized.OneOperandArgNoBlockNoResultCallInstr;
 import org.jruby.ir.instructions.specialized.ThreeOperandArgNoBlockCallInstr;
+import org.jruby.ir.instructions.specialized.TwoOperandArgBlockCallInstr;
 import org.jruby.ir.instructions.specialized.TwoOperandArgNoBlockCallInstr;
+import org.jruby.ir.instructions.specialized.ZeroOperandArgBlockCallInstr;
 import org.jruby.ir.instructions.specialized.ZeroOperandArgNoBlockCallInstr;
 import org.jruby.ir.operands.Bignum;
 import org.jruby.ir.operands.Fixnum;
@@ -63,7 +65,6 @@ import org.jruby.ir.operands.Variable;
 import org.jruby.ir.runtime.IRRuntimeHelpers;
 import org.jruby.parser.StaticScope;
 import org.jruby.runtime.Block;
-import org.jruby.runtime.CallSite;
 import org.jruby.runtime.DynamicScope;
 import org.jruby.runtime.Frame;
 import org.jruby.runtime.Helpers;
@@ -373,6 +374,44 @@ public class InterpreterEngine {
                 IRubyObject r = (IRubyObject)retrieveOp(call.getReceiver(), context, self, currDynScope, currScope, temp);
                 IRRuntimeHelpers.setCallInfo(context, call.getFlags());
                 result = call.getCallSite().call(context, self, r);
+                setResult(temp, currDynScope, call.getResult(), result);
+                break;
+            }
+            case CALL_0OB: {
+                // NOTE: This logic should always match ZeroOperandArgBlockCallInstr
+                ZeroOperandArgBlockCallInstr call = (ZeroOperandArgBlockCallInstr)instr;
+                IRubyObject r = (IRubyObject)retrieveOp(call.getReceiver(), context, self, currDynScope, currScope, temp);
+                Block preparedBlock = call.prepareBlock(context, self, currScope, currDynScope, temp);
+                IRRuntimeHelpers.setCallInfo(context, call.getFlags());
+                if (call.hasLiteralClosure()) {
+                    try {
+                        result = call.getCallSite().call(context, self, r, preparedBlock);
+                    } finally {
+                        preparedBlock.escape();
+                    }
+                } else {
+                    result = call.getCallSite().call(context, self, r, preparedBlock);
+                }
+                setResult(temp, currDynScope, call.getResult(), result);
+                break;
+            }
+            case CALL_2OB: {
+                // NOTE: This logic should always match TwoOperandArgBlockCallInstr
+                TwoOperandArgBlockCallInstr call = (TwoOperandArgBlockCallInstr)instr;
+                IRubyObject r = (IRubyObject)retrieveOp(call.getReceiver(), context, self, currDynScope, currScope, temp);
+                IRubyObject o1 = (IRubyObject)call.getArg1().retrieve(context, self, currScope, currDynScope, temp);
+                IRubyObject o2 = (IRubyObject)call.getArg2().retrieve(context, self, currScope, currDynScope, temp);
+                Block preparedBlock = call.prepareBlock(context, self, currScope, currDynScope, temp);
+                IRRuntimeHelpers.setCallInfo(context, call.getFlags());
+                if (call.hasLiteralClosure()) {
+                    try {
+                        result = call.getCallSite().call(context, self, r, o1, o2, preparedBlock);
+                    } finally {
+                        preparedBlock.escape();
+                    }
+                } else {
+                    result = call.getCallSite().call(context, self, r, o1, o2, preparedBlock);
+                }
                 setResult(temp, currDynScope, call.getResult(), result);
                 break;
             }
