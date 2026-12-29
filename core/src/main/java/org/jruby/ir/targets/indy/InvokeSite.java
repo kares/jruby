@@ -1611,7 +1611,10 @@ public abstract class InvokeSite extends MutableCallSite {
         SmartHandle test = testTarget(self, testClass);
 
         result = MethodHandles.guardWithTest(test.handle(), target, fallback);
-        for (SwitchPoint switchPoint : switchPoints) {
+        if (switchPoints.length > 0) {
+            // we only need one guard for lookup instead of one layer per module walked past:
+            // nested guards stop C2 inlining while class invalidator still cascades on ancestor change - covers shadowing
+            SwitchPoint switchPoint = (SwitchPoint) testClass.getInvalidator().getData();
             result = switchPoint.guardWithTest(result, fallback);
         }
 
