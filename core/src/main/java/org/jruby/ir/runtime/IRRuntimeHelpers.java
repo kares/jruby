@@ -798,7 +798,9 @@ public class IRRuntimeHelpers {
             }
 
             if (isKwarg) {
-                return KwargsAction.RETURN_DUP;
+                // literal keywords (no ** splat) arrive in a hash built fresh for this call,
+                // so the callee can consume it in place (ReceiveKeywordArg deletes)
+                return (callInfo & CALL_KEYWORD_REST) == 0 ? KwargsAction.RETURN_HASH : KwargsAction.RETURN_DUP;
             }
 
             return KwargsAction.RETURN_HASH;
@@ -970,7 +972,8 @@ public class IRRuntimeHelpers {
         } else if (!hasKeywords(callInfo)) {
             return KwargsAction.RETURN_UNDEFINED;
         } else if (acceptsKeywords && !empty) {
-            return KwargsAction.RETURN_DUP;
+            // same fresh-hash invariant as kwargsActionJIT for literal keywords
+            return (callInfo & CALL_KEYWORD_REST) == 0 ? KwargsAction.RETURN_HASH : KwargsAction.RETURN_DUP;
         } else {
             return KwargsAction.REPLACE_WITH_DUP_RETURN_UNDEFINED;
         }
@@ -995,7 +998,12 @@ public class IRRuntimeHelpers {
     public static void setCallInfo(ThreadContext context, int flags) {
         // Forwarding args set callInfo elsewhere based on the incoming call structure.
         // We leave them as-is and return.
-        if ((flags & CALL_FORWARDING) != 0) return;
+        if ((flags & CALL_FORWARDING) != 0) {
+            // but the keywords hash comes from the frame's own ** local, shared by every
+            // forward call, so the callee must not consume it in place
+            if ((context.callInfo & CALL_KEYWORD) != 0) context.callInfo |= CALL_KEYWORD_REST;
+            return;
+        }
 
         // CALL_KEYWORD_EMPTY is set dynamically while building this call's arguments (argsPush,
         // isHashEmpty, irSplat) when a keyword-rest or splat turns out to be empty, and it must
