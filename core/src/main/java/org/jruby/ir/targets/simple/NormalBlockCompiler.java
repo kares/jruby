@@ -4,6 +4,7 @@ import org.jruby.ir.IRClosure;
 import org.jruby.ir.targets.BlockCompiler;
 import org.jruby.ir.targets.IRBytecodeAdapter;
 import org.jruby.parser.StaticScope;
+import org.jruby.runtime.ArgumentDescriptor;
 import org.jruby.runtime.Block;
 import org.jruby.runtime.BlockBody;
 import org.jruby.runtime.CompiledIRBlockBody;
@@ -27,7 +28,7 @@ public class NormalBlockCompiler implements BlockCompiler {
     }
 
     @Override
-    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle, String file, int line, String encodedArgumentDescriptors, org.jruby.runtime.Signature signature) {
+    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle) {
         // FIXME: too much bytecode
         String cacheField = "blockBody" + compiler.getClassData().cacheFieldCount.getAndIncrement();
         Label done = new Label();
@@ -43,10 +44,10 @@ public class NormalBlockCompiler implements BlockCompiler {
 
             compiler.adapter.ldc(handle);
             compiler.getStaticScope(handle.getName() + "_StaticScope");
-            compiler.adapter.ldc(file);
-            compiler.adapter.ldc(line);
-            compiler.adapter.ldc(encodedArgumentDescriptors);
-            compiler.adapter.ldc(signature.encode());
+            compiler.adapter.ldc(closure.getFile());
+            compiler.adapter.ldc(closure.getLine());
+            compiler.adapter.ldc(ArgumentDescriptor.encode(closure.getArgumentDescriptors()));
+            compiler.adapter.ldc(closure.getSignature().encode());
 
             compiler.adapter.invokespecial(p(CompiledIRBlockBody.class), "<init>", sig(void.class, java.lang.invoke.MethodHandle.class, StaticScope.class, String.class, int.class, String.class, long.class));
             compiler.adapter.dup();

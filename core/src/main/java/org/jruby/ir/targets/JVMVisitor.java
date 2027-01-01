@@ -3244,8 +3244,7 @@ public class JVMVisitor extends IRVisitor {
         visit(closure.getSelf());
         jvmLoadLocal(DYNAMIC_SCOPE);
 
-        jvmMethod().getBlockCompiler().prepareBlock(closure, parentScopeField(closure), closuresMap.get(closure), closure.getFile(), closure.getLine(),
-                ArgumentDescriptor.encode(closure.getArgumentDescriptors()), closure.getSignature());
+        jvmMethod().getBlockCompiler().prepareBlock(closure, parentScopeField(closure), closuresMap.get(closure));
     }
 
     // The field holding a closure's parent static scope. The parent usually has a field already, because it's being

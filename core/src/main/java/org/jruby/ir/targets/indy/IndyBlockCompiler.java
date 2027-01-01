@@ -4,6 +4,7 @@ import org.jruby.ir.IRClosure;
 import org.jruby.ir.targets.BlockCompiler;
 import org.jruby.ir.targets.IRBytecodeAdapter;
 import org.jruby.parser.StaticScope;
+import org.jruby.runtime.ArgumentDescriptor;
 import org.jruby.runtime.Block;
 import org.jruby.runtime.DynamicScope;
 import org.jruby.runtime.Helpers;
@@ -23,7 +24,7 @@ public class IndyBlockCompiler implements BlockCompiler {
     }
 
     @Override
-    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle, String file, int line, String encodedArgumentDescriptors, org.jruby.runtime.Signature signature) {
+    public void prepareBlock(IRClosure closure, String parentScopeField, Handle handle) {
         String className = compiler.getClassData().clsName;
 
         String scopeField = handle.getName() + "_StaticScope";
@@ -47,8 +48,8 @@ public class IndyBlockCompiler implements BlockCompiler {
                 false);
         String scopeDescriptor = Helpers.describeScope(closure.getStaticScope());
 
-        long encodedSignature = signature.encode();
         compiler.adapter.invokedynamic(handle.getName(), sig(Block.class, ThreadContext.class, IRubyObject.class, DynamicScope.class),
-                ConstructBlockBootstrap.PREPARE_BLOCK_BOOTSTRAP, handle, scopeHandle, setScopeHandle, parentScopeHandle, scopeDescriptor, encodedSignature, file, line, encodedArgumentDescriptors);
+                ConstructBlockBootstrap.PREPARE_BLOCK_BOOTSTRAP, handle, scopeHandle, setScopeHandle, parentScopeHandle, scopeDescriptor,
+                closure.getSignature().encode(), closure.getFile(), closure.getLine(), ArgumentDescriptor.encode(closure.getArgumentDescriptors()));
     }
 }
