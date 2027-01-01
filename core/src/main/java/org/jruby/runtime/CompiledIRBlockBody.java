@@ -148,6 +148,14 @@ public class CompiledIRBlockBody extends IRBlockBody {
     }
 
     @Override
+    public IRubyObject yieldSpecific(ThreadContext context, Block block, IRubyObject arg0) {
+        // a single-argument block takes an Array as is, the unwrap would only wrap it again
+        if (yieldOneValueDirectHandle != null) return yieldDirect(context, block, arg0, null);
+
+        return super.yieldSpecific(context, block, arg0);
+    }
+
+    @Override
     protected IRubyObject yieldDirect(ThreadContext context, Block block, IRubyObject value, IRubyObject self) {
         MethodHandle yieldOneValue = this.yieldOneValueDirectHandle;
         if (yieldOneValue == null) return super.yieldDirect(context, block, value, self); // boxes

@@ -83,6 +83,14 @@ public class MixedModeIRBlockBody extends CompilableIRBlockBody<CompiledIRBlockB
     }
 
     @Override
+    public IRubyObject yieldSpecific(ThreadContext context, Block block, IRubyObject arg0) {
+        CompiledIRBlockBody jittedBody = this.jittedBody;
+        if (jittedBody != null) return jittedBody.yieldSpecific(context, block, arg0);
+
+        return super.yieldSpecific(context, block, arg0);
+    }
+
+    @Override
     protected IRubyObject yieldDirect(ThreadContext context, Block block, IRubyObject value, IRubyObject self) {
         // We should never get here if jittedBody is null
         assert jittedBody != null : "direct yield in MixedModeIRBlockBody without jitted body";
