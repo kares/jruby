@@ -225,10 +225,12 @@ public class InterpreterContext {
         return isEND;
     }
 
+    // getters below read fields after one initialize() (a volatile read), they run on every call and return
+
     public boolean pushNewDynScope() {
         initialize();
 
-        return !dynamicScopeEliminated && !reuseParentDynScope();
+        return !dynamicScopeEliminated && !(reuseParentDynScope || isEND);
     }
 
     public boolean reuseParentDynScope() {
@@ -244,7 +246,8 @@ public class InterpreterContext {
     public boolean popDynScope() {
         initialize();
 
-        return pushNewDynScope() || this.reuseParentDynScope();
+        // equivalent to pushNewDynScope() || reuseParentDynScope()
+        return !dynamicScopeEliminated || reuseParentDynScope || isEND;
     }
 
     public boolean receivesKeywordArguments() {
