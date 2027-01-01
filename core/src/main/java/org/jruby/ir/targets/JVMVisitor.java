@@ -83,12 +83,10 @@ import org.objectweb.asm.commons.Method;
 import java.io.ByteArrayOutputStream;
 import java.lang.invoke.MethodType;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 import static java.util.Arrays.stream;
 import static org.jruby.util.CodegenUtils.c;
@@ -117,6 +115,11 @@ public class JVMVisitor extends IRVisitor {
     public static final Signature CLOSURE_SIGNATURE = Signature
             .returning(IRubyObject.class)
             .appendArgs(new String[]{"context", SELF_BLOCK_NAME, "scope", "self", "args", BLOCK_ARG_NAME}, ThreadContext.class, Block.class, StaticScope.class, IRubyObject.class, IRubyObject[].class, Block.class);
+
+    // CLOSURE_SIGNATURE for blocks with exactly one required argument
+    public static final Signature CLOSURE_SIGNATURE_1_ARG = Signature
+            .returning(IRubyObject.class)
+            .appendArgs(new String[]{"context", SELF_BLOCK_NAME, "scope", "self", "arg0", BLOCK_ARG_NAME}, ThreadContext.class, Block.class, StaticScope.class, IRubyObject.class, IRubyObject.class, Block.class);
 
     JVMVisitor(Ruby runtime, BytecodeMode bytecodeMode) {
         this.bytecodeMode = bytecodeMode;
@@ -535,7 +538,8 @@ public class JVMVisitor extends IRVisitor {
         String name = JavaNameMangler.encodeNumberedScopeForBacktrace(closure, methodIndex++);
         jvm.pushscript(this, clsName, closure.getFile());
 
-        emitScope(closure, name, CLOSURE_SIGNATURE, false, true);
+        Signature signature = closureSignature(closure);
+        emitScope(closure, name, signature, signature == CLOSURE_SIGNATURE_1_ARG, true);
 
         context.setBaseName(name);
         context.setVariableName(name);
@@ -602,17 +606,28 @@ public class JVMVisitor extends IRVisitor {
         }
     }
 
+    // single-argument blocks compile with a scalar arg0 (CompiledIRBlockBody adapts the args array entry), must match
+    // AddCallProtocolInstructions' PrepareSingleBlockArgInstr condition (a no-op for exactly one argument)
+    public static Signature closureSignature(IRClosure closure) {
+        org.jruby.runtime.Signature signature = closure.getSignature();
+        StaticScope scope = closure.getStaticScope();
+        boolean oneArg = signature.isOneArgument() && !signature.hasKwargs()
+                && scope.getSignature() != null && scope.getSignature().required() == 1;
+        return oneArg ? CLOSURE_SIGNATURE_1_ARG : CLOSURE_SIGNATURE;
+    }
+
     protected Handle emitClosure(IRClosure closure, boolean print) {
         /* Compile the closure like a method */
         String name = JavaNameMangler.encodeNumberedScopeForBacktrace(closure, methodIndex++);
 
-        emitScope(closure, name, CLOSURE_SIGNATURE, false, print);
+        Signature signature = closureSignature(closure);
+        emitScope(closure, name, signature, signature == CLOSURE_SIGNATURE_1_ARG, print);
 
         Handle handle = new Handle(
                 Opcodes.H_INVOKESTATIC,
                 jvm.classData().clsName,
                 name,
-                sig(CLOSURE_SIGNATURE.type().returnType(), CLOSURE_SIGNATURE.type().parameterArray()),
+                sig(signature.type().returnType(), signature.type().parameterArray()),
                 false);
 
         closuresMap.put(closure, handle);
@@ -2076,6 +2091,10 @@ public class JVMVisitor extends IRVisitor {
 
     @Override
     public void PrepareSingleBlockArgInstr(PrepareSingleBlockArgInstr instr) {
+        if (jvm.methodData().specificArity >= 0) {
+            // exactly one arg: lambda arity check passes and a one-argument signature never spreads
+            return;
+        }
         jvmMethod().loadContext();
         jvmMethod().loadSelfBlock();
         jvmMethod().loadArgs();
@@ -2257,13 +2276,14 @@ public class JVMVisitor extends IRVisitor {
 
         if (argsLength >= 0) {
             if (argsLength > 0) {
+                int lastArgOffset = jvm.methodData().signature.argOffset("arg" + (argsLength - 1));
                 jvmMethod().loadContext();
-                jvmAdapter().aload(3 + argsLength - 1); // 3 - 0-2 are not args // FIXME: This should get abstracted
+                jvmAdapter().aload(lastArgOffset);
                 jvmMethod().loadStaticScope();
                 jvmAdapter().invokevirtual(p(StaticScope.class), "isRuby2Keywords", sig(boolean.class));
                 jvmMethod().invokeIRHelper("receiveSpecificArityKeywords",
                         sig(IRubyObject.class, ThreadContext.class, IRubyObject.class, boolean.class));
-                jvmAdapter().astore(3 + argsLength - 1); // 3 - 0-2 are not args // FIXME: This should get abstracted
+                jvmAdapter().astore(lastArgOffset);
             } else {
                 jvmMethod().loadContext();
                 jvmMethod().adapter.invokestatic(p(ThreadContext.class), "clearCallInfo", sig(void.class, ThreadContext.class));

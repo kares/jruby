@@ -231,14 +231,19 @@ public class Block implements FunctionOneOrTwoOrThree<ThreadContext, IRubyObject
     // This should be the only argument massaging in yield.  This handles all argument conversion logic except
     // for the generic Block#yield(IRubyObject value).
     private static IRubyObject[] maybeSpreadArgs(ThreadContext context, IRubyObject[] args, Block block) {
+        return isSpreadArgs(block, args.length) ? IRRuntimeHelpers.toAry(context, args) : args;
+    }
+
+    private static boolean isSpreadArgs(Block block, int argsLength) {
         Signature sig = block.getSignature();
-        return block.type != Type.LAMBDA && args.length == 1 && sig.isSpreadable()
-                && !(sig.opt() + sig.required() == 1 && !sig.hasRest()) ?
-                IRRuntimeHelpers.toAry(context, args) :
-                args;
+        return block.type != Type.LAMBDA && argsLength == 1 && sig.isSpreadable()
+                && !(sig.opt() + sig.required() == 1 && !sig.hasRest());
     }
 
     public IRubyObject yieldNonArray(ThreadContext context, IRubyObject value, IRubyObject self) {
+        // a value that is not spread can use the scalar entry of jitted single-argument blocks
+        if (body.canCallDirect() && !isSpreadArgs(this, 1)) return body.yieldDirect(context, this, value, self);
+
         IRubyObject[] args = maybeSpreadArgs(context, new IRubyObject[] { value }, this);
 
         return body.yield(context, this, args, self);
