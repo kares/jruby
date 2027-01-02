@@ -51,6 +51,7 @@ import org.jruby.util.CodeRangeable;
 import org.jruby.util.StringSupport;
 import org.jruby.util.TypeConverter;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
 import java.util.Locale;
@@ -540,7 +541,7 @@ public class EncodingUtils {
             }
         }
 
-        Encoding idx = service.findEncodingNoError(new ByteList(estr.getBytes(), false));
+        Encoding idx = service.findEncodingNoError(new ByteList(estr.getBytes(StandardCharsets.UTF_8), false));
 
         if (idx == null) {
             warn(context, "Unsupported encoding " + estr + " ignored");
@@ -825,7 +826,7 @@ public class EncodingUtils {
     // rb_econv_description
     public static String econvDescription(ThreadContext context, byte[] sourceEncoding, byte[] destinationEncoding, int ecflags, String message) {
         // limited port for now
-        return message + new String(sourceEncoding) + " to " + new String(destinationEncoding);
+        return message + new String(sourceEncoding, StandardCharsets.UTF_8) + " to " + new String(destinationEncoding, StandardCharsets.UTF_8);
     }
 
     // Missing proper logic from transcoding subsystem
@@ -1206,14 +1207,14 @@ public class EncodingUtils {
     // enc_check_duplication
     public static void encCheckDuplication(ThreadContext context, byte[] name) {
         if (encRegistered(name)) {
-            throw argumentError(context, "encoding " + new String(name) + " is already registered");
+            throw argumentError(context, "encoding " + new String(name, StandardCharsets.UTF_8) + " is already registered");
         }
     }
 
     // rb_enc_replicate
     public static Encoding encReplicate(ThreadContext context, byte[] name, Encoding encoding) {
         encCheckDuplication(context, name);
-        EncodingDB.replicate(new String(name), new String(encoding.getName()));
+        EncodingDB.replicate(new String(name, StandardCharsets.UTF_8), new String(encoding.getName(), StandardCharsets.UTF_8));
         return EncodingDB.getEncodings().get(name).getEncoding();
     }
 
@@ -1365,7 +1366,7 @@ public class EncodingUtils {
         boolean isValid = false;
         if (s >= end) {
             isValid = true;
-            names.add(new String(name, p, end));
+            names.add(new String(name, p, end, StandardCharsets.UTF_8));
         }
 
         if (!isValid || hasLower) {
@@ -1388,7 +1389,7 @@ public class EncodingUtils {
                     if (!enc.isAlnum(constName[s] & 0xff)) constName[s] = (byte)'_';
                 }
                 if (hasUpper) {
-                    names.add(new String(constName, 0, constName.length));
+                    names.add(new String(constName, 0, constName.length, StandardCharsets.UTF_8));
                 }
             }
             if (hasLower) {
@@ -1396,7 +1397,7 @@ public class EncodingUtils {
                     code = constName[s] & 0xff;
                     if (enc.isLower(code)) constName[s] = AsciiTables.ToUpperCaseTable[code];
                 }
-                names.add(new String(constName, 0, constName.length));
+                names.add(new String(constName, 0, constName.length, StandardCharsets.UTF_8));
             }
         }
 
@@ -1703,13 +1704,13 @@ public class EncodingUtils {
             IRubyObject bytes2 = context.nil;
             mesg = new StringBuilder();
             if (result == EConvResult.IncompleteInput) {
-                mesg.append("incomplete ").append(dumped).append(" on ").append(new String(ec.lastError.getSource()));
+                mesg.append("incomplete ").append(dumped).append(" on ").append(new String(ec.lastError.getSource(), StandardCharsets.UTF_8));
             } else if (readagainLen != 0) {
                 bytes2 = newString(context, new ByteList(errBytes, errorLen + errBytesP, ec.lastError.getReadAgainLength()));
                 IRubyObject dumped2 = ((RubyString) bytes2).dump(context);
-                mesg.append(dumped).append(" followed by ").append(dumped2).append(" on ").append( new String(ec.lastError.getSource()) );
+                mesg.append(dumped).append(" followed by ").append(dumped2).append(" on ").append( new String(ec.lastError.getSource(), StandardCharsets.UTF_8) );
             } else {
-                mesg.append(dumped).append(" on ").append( new String(ec.lastError.getSource()) );
+                mesg.append(dumped).append(" on ").append( new String(ec.lastError.getSource(), StandardCharsets.UTF_8) );
             }
 
             exc = context.runtime.newInvalidByteSequenceError(mesg.toString());
@@ -1729,7 +1730,7 @@ public class EncodingUtils {
             String charRepresentation;
 
             // For UTF-8 source, format as U+XXXX codepoint instead of byte dump
-            if (Arrays.equals(errSource, "UTF-8".getBytes())) {
+            if (Arrays.equals(errSource, "UTF-8".getBytes(StandardCharsets.UTF_8))) {
                 int codepoint = StringSupport.preciseCodePoint(UTF8Encoding.INSTANCE, errBytes, errBytesP, errBytesP + errorLen);
                 if (codepoint >= 0) {
                     charRepresentation = String.format("U+%04X", codepoint);
@@ -1742,11 +1743,11 @@ public class EncodingUtils {
 
             mesg = new StringBuilder();
             if (Arrays.equals(errSource, ec.source) &&  Arrays.equals(ec.lastError.getDestination(), ec.destination)) {
-                mesg.append(charRepresentation).append(" from ").append( new String(errSource) ).append(" to ").append( new String(ec.lastError.getDestination()) );
+                mesg.append(charRepresentation).append(" from ").append( new String(errSource, StandardCharsets.UTF_8) ).append(" to ").append( new String(ec.lastError.getDestination(), StandardCharsets.UTF_8) );
             } else {
-                mesg.append(charRepresentation).append(" to ").append( new String(ec.lastError.getDestination()) ).append(" in conversion from ").append( new String(ec.source) );
+                mesg.append(charRepresentation).append(" to ").append( new String(ec.lastError.getDestination(), StandardCharsets.UTF_8) ).append(" in conversion from ").append( new String(ec.source, StandardCharsets.UTF_8) );
                 for (int i = 0; i < ec.numTranscoders; i++) {
-                    mesg.append(" to ").append( new String(ec.elements[i].transcoding.transcoder.getDestination()) );
+                    mesg.append(" to ").append( new String(ec.elements[i].transcoding.transcoder.getDestination(), StandardCharsets.UTF_8) );
                 }
             }
 
@@ -2160,7 +2161,7 @@ public class EncodingUtils {
             if (DECORATOR_P(sname[0], dname[0])) {
                 boolean ret = ec.addConverter(sname[0], dname[0], ec.numTranscoders);
                 if (!ret) {
-                    throw argumentError(context, "decoration failed: " + new String(dname[0]));
+                    throw argumentError(context, "decoration failed: " + new String(dname[0], StandardCharsets.UTF_8));
                 }
             } else {
                 int j = ec.numTranscoders;
@@ -2174,7 +2175,7 @@ public class EncodingUtils {
                     }
                 });
                 if (ret == -1 || arg[1] == -1) {
-                    throw argumentError(context, "adding conversion failed: " + new String(sname[0]) + " to " + new String(dname[0]));
+                    throw argumentError(context, "adding conversion failed: " + new String(sname[0], StandardCharsets.UTF_8) + " to " + new String(dname[0], StandardCharsets.UTF_8));
                 }
                 if (first) {
                     first = false;
@@ -2354,8 +2355,8 @@ public class EncodingUtils {
         return getActualEncoding(str.getEncoding(), str);
     }
 
-    private static final Encoding UTF16Dummy = EncodingDB.getEncodings().get("UTF-16".getBytes()).getEncoding();
-    private static final Encoding UTF32Dummy = EncodingDB.getEncodings().get("UTF-32".getBytes()).getEncoding();
+    private static final Encoding UTF16Dummy = EncodingDB.getEncodings().get("UTF-16".getBytes(StandardCharsets.UTF_8)).getEncoding();
+    private static final Encoding UTF32Dummy = EncodingDB.getEncodings().get("UTF-32".getBytes(StandardCharsets.UTF_8)).getEncoding();
 
     // MRI: get_actual_encoding
     public static Encoding getActualEncoding(Encoding enc, ByteList byteList) {
@@ -2415,21 +2416,21 @@ public class EncodingUtils {
 
         if (unicode_p) {
             if (c < 0x7F && c > 31 /*ISPRINT(c)*/) {
-                buf = String.format("%c", (char)c).getBytes();
+                buf = String.format("%c", (char)c).getBytes(StandardCharsets.UTF_8);
             }
             else if (c < 0x10000) {
-                buf = String.format("\\u%04X", c).getBytes();
+                buf = String.format("\\u%04X", c).getBytes(StandardCharsets.UTF_8);
             }
             else {
-                buf = String.format("\\u{%X}", c).getBytes();
+                buf = String.format("\\u{%X}", c).getBytes(StandardCharsets.UTF_8);
             }
         }
         else {
             if (c < 0x100) {
-                buf = String.format("\\x{%02X}", c).getBytes();
+                buf = String.format("\\x{%02X}", c).getBytes(StandardCharsets.UTF_8);
             }
             else {
-                buf = String.format("\\x{%X}", c).getBytes();
+                buf = String.format("\\x{%X}", c).getBytes(StandardCharsets.UTF_8);
             }
         }
         result.cat(buf);

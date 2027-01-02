@@ -1,5 +1,6 @@
 package org.jruby.ast.util;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
@@ -27,7 +28,7 @@ public class SexpMaker {
         }
 
         public DigestBuilder append(String str) {
-            digest.update(str.getBytes());
+            digest.update(str.getBytes(StandardCharsets.UTF_8));
             return this;
         }
 
@@ -73,6 +74,6 @@ public class SexpMaker {
 
         byte[] digest = builder.digest.digest();
 
-        return new String(ConvertBytes.twosComplementToHexBytes(digest, false));
+        return new String(ConvertBytes.twosComplementToHexBytes(digest, false), StandardCharsets.UTF_8);
     }
 }

@@ -33,6 +33,7 @@
 
 package org.jruby;
 
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -729,7 +730,7 @@ public class RubyStruct extends RubyObject {
         final char first = cname.charAt(0);
 
         if (recur || first != '#') {
-            buffer.cat(cname.getBytes());
+            buffer.cat(cname.getBytes(StandardCharsets.UTF_8));
         }
         if (recur) {
             return buffer.cat(STRUCT_END);

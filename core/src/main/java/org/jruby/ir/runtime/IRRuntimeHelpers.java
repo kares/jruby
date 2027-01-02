@@ -2,6 +2,7 @@ package org.jruby.ir.runtime;
 
 import com.headius.invokebinder.Signature;
 
+import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import java.lang.invoke.MethodHandle;
 import java.math.BigInteger;
@@ -1794,7 +1795,7 @@ public class IRRuntimeHelpers {
 
     @JIT
     public static Encoding retrieveJCodingsEncoding(ThreadContext context, String name) {
-        return encodingService(context).findEncodingOrAliasEntry(name.getBytes()).getEncoding();
+        return encodingService(context).findEncodingOrAliasEntry(name.getBytes(StandardCharsets.UTF_8)).getEncoding();
     }
 
     @JIT

@@ -20,6 +20,7 @@ import org.jruby.ir.operands.Operand;
 import org.jruby.ir.operands.OperandType;
 import org.jruby.parser.StaticScope;
 
+import java.nio.charset.StandardCharsets;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -213,7 +214,7 @@ public class IRWriterStream implements IRWriterEncoder, IRPersistenceValues {
         if (value == null) {
             encode(NULL_STRING);
         } else {
-            byte[] bytes = value.getBytes();
+            byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
             encode(bytes.length);
             buf.put(bytes);
         }

@@ -36,6 +36,7 @@
 
 package org.jruby.parser;
 
+import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -232,7 +233,7 @@ public abstract class RubyParserBase {
         ListNode list = new ArrayNode(lexer.getRubySourceline());
 
         for (int i = 1; i <= paramCount; i++) {
-            RubySymbol name = symbolID(new ByteList(("_" + i).getBytes()));
+            RubySymbol name = symbolID(new ByteList(("_" + i).getBytes(StandardCharsets.UTF_8)));
             list.add(new ArgumentNode(lexer.getRubySourceline(), name, getCurrentScope().addImplicitVariableThisScope(name.idString())));
         }
 
@@ -1289,7 +1290,7 @@ public abstract class RubyParserBase {
         if (id.equals(NIL)) return new NilNode(loc);
         if (id.equals(TRUE.bytes)) return new TrueNode(loc);
         if (id.equals(FALSE.bytes)) return new FalseNode(loc);
-        if (id.equals(__FILE__.bytes)) return new FileNode(loc, new ByteList(lexer.getFile().getBytes()));
+        if (id.equals(__FILE__.bytes)) return new FileNode(loc, new ByteList(lexer.getFile().getBytes(StandardCharsets.UTF_8)));
         if (id.equals(__LINE__.bytes)) return new FixnumNode(loc, loc);
         if (id.equals(__ENCODING__.bytes)) return new EncodingNode(loc, lexer.getEncoding());
 
@@ -1479,7 +1480,7 @@ public abstract class RubyParserBase {
 
                 // FIXME: I think we can delete this
                 ByteList label = new ByteList(new byte[] {'F', 'L', 'I', 'P'}, USASCII_ENCODING);
-                label.append(Long.toString(node.hashCode()).getBytes());
+                label.append(Long.toString(node.hashCode()).getBytes(StandardCharsets.UTF_8));
                 RubySymbol symbolID = symbolID(label);
 
                 Node begin = range_op(((DotNode) node).getBeginNode());

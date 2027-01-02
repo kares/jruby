@@ -28,6 +28,7 @@
 
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -733,7 +734,7 @@ public class Dir {
     }
 
     private static int findScheme(byte[] path, int begin, int end) {
-        String schemeStr = new String(path, begin, Math.min(16, end - begin));
+        String schemeStr = new String(path, begin, Math.min(16, end - begin), StandardCharsets.UTF_8);
         if (schemeStr.startsWith("uri:classloader:")) return 16;
         if (schemeStr.startsWith("uri:")) return 4;
         if (schemeStr.startsWith("file:")) return 5;

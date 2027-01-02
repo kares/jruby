@@ -28,6 +28,7 @@
 
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
 import java.math.BigInteger;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -1570,7 +1571,7 @@ public class Sprintf {
         if (exponent >= 0) {
             bytes.append('+');
         }
-        bytes.append(Long.toString(exponent).getBytes());
+        bytes.append(Long.toString(exponent).getBytes(StandardCharsets.UTF_8));
         return precision;
     }
 

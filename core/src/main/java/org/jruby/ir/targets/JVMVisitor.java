@@ -80,6 +80,7 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.Method;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 import java.lang.invoke.MethodType;
 import java.util.ArrayList;
@@ -209,7 +210,7 @@ public class JVMVisitor extends IRVisitor {
         if (print && IRRuntimeHelpers.shouldPrintIR(runtime) && IRRuntimeHelpers.shouldPrintScope(scope)) {
             ByteArrayOutputStream baos = IRDumper.printIR(scope, true);
 
-            LOG.info("Printing JIT IR for " + scope.getId() + ":\n" + new String(baos.toByteArray()));
+            LOG.info("Printing JIT IR for " + scope.getId() + ":\n" + new String(baos.toByteArray(), StandardCharsets.UTF_8));
         }
 
         Map<BasicBlock, Label> exceptionTable = scope.buildJVMExceptionTable(fullIC);

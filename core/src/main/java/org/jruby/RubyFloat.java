@@ -38,6 +38,7 @@
 
 package org.jruby;
 
+import java.nio.charset.StandardCharsets;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
@@ -1411,9 +1412,9 @@ public class RubyFloat extends RubyNumeric implements Appendable, SimpleHash {
         }
     }
 
-    private static final ByteList NAN_BYTELIST = new ByteList("nan".getBytes());
-    private static final ByteList NEGATIVE_INFINITY_BYTELIST = new ByteList("-inf".getBytes());
-    private static final ByteList INFINITY_BYTELIST = new ByteList("inf".getBytes());
+    private static final ByteList NAN_BYTELIST = new ByteList("nan".getBytes(StandardCharsets.UTF_8));
+    private static final ByteList NEGATIVE_INFINITY_BYTELIST = new ByteList("-inf".getBytes(StandardCharsets.UTF_8));
+    private static final ByteList INFINITY_BYTELIST = new ByteList("inf".getBytes(StandardCharsets.UTF_8));
 
     @Deprecated(since = "10.0.0.0")
     public IRubyObject next_float() {

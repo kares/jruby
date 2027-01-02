@@ -956,7 +956,7 @@ public class RubyFile extends RubyIO implements EncodingCapable {
 
             boolean matches = false;
             for(int i = 0; i < patterns.size(); i++) {
-                matches |= dir_fnmatch(new ByteList(patterns.get(i).getBytes()), path, flags);
+                matches |= dir_fnmatch(new ByteList(patterns.get(i).getBytes(StandardCharsets.UTF_8)), path, flags);
             }
             braces_match = matches;
         }

@@ -1,5 +1,6 @@
 package org.jruby.ir.transformations.inlining;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -67,7 +68,7 @@ public class InlineCloneInfo extends CloneInfo {
         this.canMapArgsStatically = !containsSplat(callArgs);
         this.argsArray = this.canMapArgsStatically ?  null : getHostScope().getFullInterpreterContext().createTemporaryVariable();
         this.scopeBeingInlined = scopeBeingInlined;
-        this.inlineVarPrefix = new ByteList(("%in" + globalInlineCount.getAndIncrement() + "_").getBytes());
+        this.inlineVarPrefix = new ByteList(("%in" + globalInlineCount.getAndIncrement() + "_").getBytes(StandardCharsets.UTF_8));
     }
 
     public boolean isClosure() {

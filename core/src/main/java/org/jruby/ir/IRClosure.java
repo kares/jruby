@@ -1,5 +1,6 @@
 package org.jruby.ir;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -55,7 +56,7 @@ public class IRClosure extends IRScope {
 
         this.closureId = lexicalParent.getNextClosureId();
         ByteList name = prefix.dup();
-        name.append(java.lang.Integer.toString(closureId).getBytes());
+        name.append(java.lang.Integer.toString(closureId).getBytes(StandardCharsets.UTF_8));
         setByteName(name);
     }
 
@@ -350,7 +351,7 @@ public class IRClosure extends IRScope {
             ByteList fullName = lexicalParent.getByteName();
             fullName = fullName != null ? fullName.dup() : new ByteList();
             fullName.append(CLOSURE_CLONE);
-            fullName.append(java.lang.Integer.toString(id).getBytes());
+            fullName.append(java.lang.Integer.toString(id).getBytes(StandardCharsets.UTF_8));
             clonedClosure = new IRClosure(this, lexicalParent, id, fullName);
         }
 

@@ -1,5 +1,6 @@
 package org.jruby.runtime.load;
 
+import java.nio.charset.StandardCharsets;
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -854,7 +855,7 @@ public class LibrarySearcher {
 
         Suffix(String extension, LibraryFactory libraryFactory) {
             this.extension = extension;
-            this.extensionBytes = extension.getBytes();
+            this.extensionBytes = extension.getBytes(StandardCharsets.UTF_8);
             this.libraryFactory = libraryFactory;
         }
 

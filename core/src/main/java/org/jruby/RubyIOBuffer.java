@@ -19,6 +19,7 @@ import org.jruby.util.ByteList;
 import org.jruby.util.io.ChannelFD;
 import org.jruby.util.io.OpenFile;
 
+import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
@@ -510,12 +511,12 @@ public class RubyIOBuffer extends RubyObject {
         for (int offset = 0; offset < size; offset += width) {
             Arrays.fill(text, (byte) 0);
             if (first) {
-                string.cat("0x".getBytes());
+                string.cat("0x".getBytes(StandardCharsets.UTF_8));
                 String hex = String.format("0x%08x ", offset);
-                string.cat(hex.getBytes());
+                string.cat(hex.getBytes(StandardCharsets.UTF_8));
                 first = false;
             } else {
-                string.cat(String.format("\n0x%08x ", offset).getBytes());
+                string.cat(String.format("\n0x%08x ", offset).getBytes(StandardCharsets.UTF_8));
             }
 
             for (int i = 0; i < width; i += 1) {
@@ -529,10 +530,10 @@ public class RubyIOBuffer extends RubyObject {
                         text[i] = '.';
                     }
 
-                    string.cat(String.format("%02x", value).getBytes());
+                    string.cat(String.format("%02x", value).getBytes(StandardCharsets.UTF_8));
                 }
                 else {
-                    string.cat("   ".getBytes());
+                    string.cat("   ".getBytes(StandardCharsets.UTF_8));
                 }
             }
 
@@ -548,19 +549,19 @@ public class RubyIOBuffer extends RubyObject {
         RubyString result = newString(context, "#<");
 
         result.append(getMetaClass().name(context));
-        result.cat(String.format(" %d+%d", System.identityHashCode(base), size).getBytes());
+        result.cat(String.format(" %d+%d", System.identityHashCode(base), size).getBytes(StandardCharsets.UTF_8));
 
-        if (base == null) result.cat(" NULL".getBytes());
-        if (isExternal()) result.cat(" EXTERNAL".getBytes());
-        if (isInternal()) result.cat(" INTERNAL".getBytes());
-        if (isMapped()) result.cat(" MAPPED".getBytes());
-        if (isShared()) result.cat(" SHARED".getBytes());
-        if (isLocked()) result.cat(" LOCKED".getBytes());
-        if (isReadonly()) result.cat(" READONLY".getBytes());
-        if (source != null) result.cat(" SLICE".getBytes());
-        if (!validate()) result.cat(" INVALID".getBytes());
+        if (base == null) result.cat(" NULL".getBytes(StandardCharsets.UTF_8));
+        if (isExternal()) result.cat(" EXTERNAL".getBytes(StandardCharsets.UTF_8));
+        if (isInternal()) result.cat(" INTERNAL".getBytes(StandardCharsets.UTF_8));
+        if (isMapped()) result.cat(" MAPPED".getBytes(StandardCharsets.UTF_8));
+        if (isShared()) result.cat(" SHARED".getBytes(StandardCharsets.UTF_8));
+        if (isLocked()) result.cat(" LOCKED".getBytes(StandardCharsets.UTF_8));
+        if (isReadonly()) result.cat(" READONLY".getBytes(StandardCharsets.UTF_8));
+        if (source != null) result.cat(" SLICE".getBytes(StandardCharsets.UTF_8));
+        if (!validate()) result.cat(" INVALID".getBytes(StandardCharsets.UTF_8));
 
-        return result.cat(">".getBytes());
+        return result.cat(">".getBytes(StandardCharsets.UTF_8));
     }
 
     @JRubyMethod(name = "size")

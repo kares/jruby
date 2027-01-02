@@ -43,6 +43,7 @@ import org.jruby.runtime.builtin.IRubyObject;
 import org.jruby.util.ArraySupport;
 import org.jruby.util.ByteList;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Spliterator;
 import java.util.stream.Stream;
 
@@ -400,7 +401,7 @@ public class RubyEnumerator extends RubyObject implements java.util.Iterator<Obj
 
     private IRubyObject inspect(ThreadContext context, boolean recurse) {
         ByteList bytes = new ByteList(new byte[] {'#', '<'});
-        bytes.append(getMetaClass().getName(context).getBytes());
+        bytes.append(getMetaClass().getName(context).getBytes(StandardCharsets.UTF_8));
         bytes.append((byte)':').append((byte)' ');
         RubyString result = RubyString.newStringNoCopy(context.runtime, bytes);
 

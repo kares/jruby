@@ -471,9 +471,9 @@ public class RubyEncoding extends RubyObject implements Constantizable {
     @JRubyMethod(name = "inspect")
     public IRubyObject inspect(ThreadContext context) {
         ByteList bytes = new ByteList();
-        bytes.append("#<Encoding:".getBytes());
+        bytes.append("#<Encoding:".getBytes(StandardCharsets.UTF_8));
         bytes.append(inspectName());
-        if (isDummy) bytes.append(" (dummy)".getBytes());
+        if (isDummy) bytes.append(" (dummy)".getBytes(StandardCharsets.UTF_8));
         bytes.append('>');
         return RubyString.newUsAsciiStringNoCopy(context.runtime, bytes);
     }

@@ -100,6 +100,7 @@ import org.jruby.util.TypeConverter;
 import org.jruby.util.io.EncodingUtils;
 import org.jruby.util.io.RubyInputStream;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Locale;
@@ -170,7 +171,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
     private static final byte[] SCRUB_REPL_UTF16LE = new byte[]{(byte)0xFD, (byte)0xFF};
     private static final byte[] SCRUB_REPL_UTF32BE = new byte[]{(byte)0x00, (byte)0x00, (byte)0xFF, (byte)0xFD};
     private static final byte[] SCRUB_REPL_UTF32LE = new byte[]{(byte)0xFD, (byte)0xFF, (byte)0x00, (byte)0x00};
-    private static final byte[] FORCE_ENCODING_BYTES = ".force_encoding(\"".getBytes();
+    private static final byte[] FORCE_ENCODING_BYTES = ".force_encoding(\"".getBytes(StandardCharsets.UTF_8);
 
     // This mimicks STR_BUF_MIN_SIZE (although MRI currently uses 16) but as we use ByteList we have paths
     // which use private DEFAULT_SIZE in ByteList (which happens to be 4).  MRI now has a lot of logic
@@ -2395,7 +2396,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
         Encoding enc = value.getEncoding();
 
         if (!enc.isAsciiCompatible()) {
-            result.cat(".force_encoding(\"".getBytes());
+            result.cat(".force_encoding(\"".getBytes(StandardCharsets.UTF_8));
             result.cat(enc.getName());
             result.cat((byte)'"').cat((byte)')');
             enc = ASCII;
@@ -2586,7 +2587,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
         ss[0] = s;
     }
 
-    private static final byte[] hexdigit = "0123456789abcdef0123456789ABCDEF".getBytes();
+    private static final byte[] hexdigit = "0123456789abcdef0123456789ABCDEF".getBytes(StandardCharsets.UTF_8);
 
     private static long scanHex(byte[] bytes, int start, int len, int[] retlen) {
         int s = start;

@@ -29,6 +29,7 @@ import org.jruby.runtime.builtin.IRubyObject;
 import org.jruby.util.ByteList;
 import org.jruby.util.TypeConverter;
 
+import java.nio.charset.StandardCharsets;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -817,7 +818,7 @@ public class Convert {
         bytes.append('#').append('<');
         bytes.append(className);
         bytes.append(':').append('0').append('x');
-        bytes.append(hex.getBytes());
+        bytes.append(hex.getBytes(StandardCharsets.UTF_8));
         bytes.append('>');
 
         return Create.newString(context, bytes);

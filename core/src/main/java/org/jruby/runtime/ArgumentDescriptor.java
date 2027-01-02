@@ -7,6 +7,7 @@ import org.jruby.RubyString;
 import org.jruby.RubySymbol;
 import org.jruby.api.Convert;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 import static org.jruby.api.Create.newString;
@@ -104,7 +105,7 @@ public class ArgumentDescriptor {
             if (descriptors[i].name == null) { // anonymous
                 id = ANONYMOUS_ENCODED;
             } else {
-                id = descriptors[i].name.idString().getBytes();
+                id = descriptors[i].name.idString().getBytes(StandardCharsets.UTF_8);
             }
             byte[] entry = new byte[id.length + 1];
             entry[0] = (byte) ArgumentType.prefixFrom(descriptors[i].type);

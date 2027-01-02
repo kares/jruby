@@ -64,6 +64,7 @@ import org.jruby.util.io.EncodingUtils;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
 import java.util.Locale;
@@ -2986,6 +2987,6 @@ public final class StringSupport {
             if (charset != null) return new String(bytes.unsafeBytes(), bytes.begin(), bytes.realSize(), charset);
         } catch (UnsupportedCharsetException e) {}
 
-        return new String(bytes.unsafeBytes(), bytes.begin(), bytes.realSize());
+        return new String(bytes.unsafeBytes(), bytes.begin(), bytes.realSize(), StandardCharsets.UTF_8);
     }
 }

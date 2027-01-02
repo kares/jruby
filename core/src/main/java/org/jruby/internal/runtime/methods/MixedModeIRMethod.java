@@ -26,6 +26,7 @@
 
 package org.jruby.internal.runtime.methods;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 
 import org.jruby.RubyModule;
@@ -89,7 +90,7 @@ public class MixedModeIRMethod extends AbstractIRMethod implements Compilable<Dy
     @Override
     protected void printMethodIR() {
         ByteArrayOutputStream baos = IRDumper.printIR(getIRScope(), false);
-        LOG.info("Printing simple IR for " + getIRScope().getId() + ":\n" + new String(baos.toByteArray()));
+        LOG.info("Printing simple IR for " + getIRScope().getId() + ":\n" + new String(baos.toByteArray(), StandardCharsets.UTF_8));
     }
 
     @Override

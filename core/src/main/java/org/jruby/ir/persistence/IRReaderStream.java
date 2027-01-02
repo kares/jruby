@@ -23,6 +23,7 @@ import org.jruby.ir.instructions.defined.RestoreErrorInfoInstr;
 import org.jruby.ir.operands.*;
 import org.jruby.parser.StaticScope;
 
+import java.nio.charset.StandardCharsets;
 import java.io.File;
 import java.io.IOException;
 import java.lang.Integer;
@@ -165,7 +166,7 @@ public class IRReaderStream implements IRReaderDecoder, IRPersistenceValues {
         byte[] bytes = new byte[strLength]; // FIXME: This seems really innefficient
         buf.get(bytes);
 
-        String newString = new String(bytes).intern();
+        String newString = new String(bytes, StandardCharsets.UTF_8).intern();
 
         if (RubyInstanceConfig.IR_READING_DEBUG) System.out.println("STR<" + newString + ">");
 

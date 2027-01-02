@@ -27,6 +27,7 @@
 
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 import org.jruby.util.RubyDateFormatter.FieldType;
@@ -104,7 +105,7 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
         if (sequence instanceof ByteList) {
             out.append((ByteList) sequence);
         } else {
-            out.append(sequence.toString().getBytes());
+            out.append(sequence.toString().getBytes(StandardCharsets.UTF_8));
         }
     }
 
@@ -166,12 +167,12 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
                 String num = Long.toString(value);
                 out.append('+');
                 padding(out, num.length(), width - 1, padder);
-                out.append(num.getBytes());
+                out.append(num.getBytes(StandardCharsets.UTF_8));
             } else {
                 String num = Long.toString(-value);
                 out.append('-');
                 padding(out, num.length(), width - 1, padder);
-                out.append(num.getBytes());
+                out.append(num.getBytes(StandardCharsets.UTF_8));
             }
         } else {
             String num = Long.toString(value);
@@ -183,7 +184,7 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
             } else {
                 padding(out, num.length(), width, padder);
             }
-            out.append(num.getBytes());
+            out.append(num.getBytes(StandardCharsets.UTF_8));
         }
     }
 
