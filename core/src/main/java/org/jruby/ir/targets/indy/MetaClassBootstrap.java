@@ -52,6 +52,6 @@ public class MetaClassBootstrap {
             scope = Helpers.restoreScope(descriptor, parent);
             setScope.invokeExact(scope);
         }
-        return IRRuntimeHelpers.newCompiledMetaClass(context, body, scope, object, line, dynscopeEliminated, refinements);
+        return IRRuntimeHelpers.newCompiledMetaClass(context, body, scope, object, line, refinements, dynscopeEliminated);
     }
 }
