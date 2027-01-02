@@ -32,6 +32,7 @@ import org.jruby.util.SafePropertyAccessor;
 import org.jruby.runtime.builtin.IRubyObject;
 
 import java.nio.ByteOrder;
+import java.util.Locale;
 import java.util.HashMap;
 import java.util.Map;
 import org.jruby.runtime.Helpers;
@@ -64,7 +65,7 @@ public abstract class Platform {
     private static final String OPENJ9 = "Eclipse OpenJ9 VM";
     
     private static String initOperatingSystem() {
-        String osname = getProperty("os.name", "unknown").toLowerCase();
+        String osname = getProperty("os.name", "unknown").toLowerCase(Locale.ROOT);
         switch (osname) {
             case "mac os x" /* "Mac OS X" */ : return DARWIN;
         }
@@ -78,7 +79,7 @@ public abstract class Platform {
     }
 
     private static String initArchitecture() {
-        String arch = getProperty("os.arch", "unknown").toLowerCase();
+        String arch = getProperty("os.arch", "unknown").toLowerCase(Locale.ROOT);
         switch (arch) {
             case "x86" : return "i386";
             case "universal" : // OS X OpenJDK7 builds used to report "universal"

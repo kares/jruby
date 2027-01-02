@@ -55,6 +55,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -359,7 +360,7 @@ public class ShellLauncher {
     }
 
     private static boolean withExeSuffix(String fname) {
-        String lowerCaseFname = fname.toLowerCase();
+        String lowerCaseFname = fname.toLowerCase(Locale.ROOT);
         for (String suffix : WINDOWS_EXE_SUFFIXES) {
             if (lowerCaseFname.endsWith(suffix)) {
                 return true;
@@ -1263,7 +1264,7 @@ public class ShellLauncher {
         }
 
         private boolean isBatch(File executableFile) {
-            return executableFile.getName().toLowerCase().endsWith(".bat");
+            return executableFile.getName().toLowerCase(Locale.ROOT).endsWith(".bat");
         }
 
         public void verifyExecutableForShell() {
@@ -1314,7 +1315,7 @@ public class ShellLauncher {
 
         private boolean isCmdBuiltin(String cmd) {
             if (!shell.endsWith("sh")) { // assume cmd.exe
-                int idx = Arrays.binarySearch(WINDOWS_INTERNAL_CMDS, cmd.toLowerCase());
+                int idx = Arrays.binarySearch(WINDOWS_INTERNAL_CMDS, cmd.toLowerCase(Locale.ROOT));
                 if (idx >= 0) {
                     log(runtime, "Found Windows shell's built-in command: " + cmd);
                     // Windows shell internal command, launch in shell then

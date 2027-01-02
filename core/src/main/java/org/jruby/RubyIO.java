@@ -49,6 +49,7 @@ import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.SeekableByteChannel;
 import java.nio.channels.SelectionKey;
 import java.nio.channels.WritableByteChannel;
+import java.util.Locale;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -4341,7 +4342,7 @@ public class RubyIO extends RubyObject implements IOEncodable, Closeable, Flusha
         return switch (adviceStr) {
             default -> throw context.runtime.newNotImplementedError(rbInspect(context, advice).toString());
             case "normal", "sequential", "random", "willneed", "dontneed", "noreuse" ->
-                    PosixFadvise.valueOf("POSIX_FADV_" + adviceStr.toUpperCase());
+                    PosixFadvise.valueOf("POSIX_FADV_" + adviceStr.toUpperCase(Locale.ROOT));
         };
     }
 

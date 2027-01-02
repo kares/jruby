@@ -66,6 +66,7 @@ import java.lang.invoke.VarHandle;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -220,8 +221,8 @@ public final class StringSupport {
 
         String search = str;
         if (ignoreCase) {
-            search = str.toLowerCase();
-            sub = sub.toLowerCase();
+            search = str.toLowerCase(Locale.ROOT);
+            sub = sub.toLowerCase(Locale.ROOT);
         }
         int start = 0;
         int end = search.indexOf(sub, start);

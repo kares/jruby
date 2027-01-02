@@ -3,6 +3,7 @@ package org.jruby.ext.socket;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /*
@@ -359,7 +360,7 @@ public class SocketUtilsIPV6 {
                 }
             }
 
-            return result.toString().toLowerCase();
+            return result.toString().toLowerCase(Locale.ROOT);
         }
 
         private String[] toArrayOfShortStrings() {

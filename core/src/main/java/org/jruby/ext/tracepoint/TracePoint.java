@@ -1,5 +1,6 @@
 package org.jruby.ext.tracepoint;
 
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -72,7 +73,7 @@ public class TracePoint extends RubyObject {
         for (int i = 0; i < _events.length; i++) {
             RubySymbol _event = (RubySymbol) TypeConverter.convertToType(context, _events[i], symbolClass(context), sites(context).to_sym);
 
-            String eventName = _event.asJavaString().toUpperCase();
+            String eventName = _event.asJavaString().toUpperCase(Locale.ROOT);
             RubyEvent event = null;
             try {
                 event = RubyEvent.valueOf(eventName);

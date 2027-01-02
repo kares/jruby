@@ -613,7 +613,7 @@ public class RubyDateFormatter {
                     formatter.format(output, value, type);
                 } else {
                     if (toUpper) {
-                        formatter.format(output, data.toString().toUpperCase());
+                        formatter.format(output, data.toString().toUpperCase(Locale.ROOT));
                         toUpper = false;
                     } else {
                         formatter.format(output, data);

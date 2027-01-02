@@ -53,6 +53,7 @@ import org.jruby.util.TypeConverter;
 
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -528,9 +529,9 @@ public class EncodingUtils {
 
         String estr = encs.size() == 2 ? encs.get(0) : option;
 
-        if (estr.toLowerCase().startsWith("bom|")) {
+        if (estr.toLowerCase(Locale.ROOT).startsWith("bom|")) {
             estr = estr.substring(4);
-            if (estr.toLowerCase().startsWith("utf-")) {
+            if (estr.toLowerCase(Locale.ROOT).startsWith("utf-")) {
                 fmode_p[0] |= OpenFile.SETENC_BY_BOM;
                 ioEncodable.setBOM(true);
             } else {

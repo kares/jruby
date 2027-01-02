@@ -1,5 +1,7 @@
 package org.jruby.ir;
 
+import java.util.Locale;
+
 class OpFlags {
     final static int f_has_side_effect     = 0x00001; // Used by analyses
     final static int f_can_raise_exception = 0x00002; // Used by analyses
@@ -339,7 +341,7 @@ public enum Operation {
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        return name().toLowerCase(Locale.ROOT);
     }
 
     private static final Operation[] VALUES = values();

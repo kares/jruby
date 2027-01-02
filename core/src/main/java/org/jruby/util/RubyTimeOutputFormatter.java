@@ -27,6 +27,8 @@
 
 package org.jruby.util;
 
+import java.util.Locale;
+
 import org.jruby.util.RubyDateFormatter.FieldType;
 
 /**
@@ -85,14 +87,14 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
         for (int i = 0; i < flags.length(); i++) {
             switch (flags.charAt(i)) {
                 case '^':
-                    sequence = sequence.toString().toUpperCase();
+                    sequence = sequence.toString().toUpperCase(Locale.ROOT);
                     break;
                 case '#': // change case
                     char last = sequence.charAt(sequence.length() - 1);
                     if (Character.isLowerCase(last)) {
-                        sequence = sequence.toString().toUpperCase();
+                        sequence = sequence.toString().toUpperCase(Locale.ROOT);
                     } else {
-                        sequence = sequence.toString().toLowerCase();
+                        sequence = sequence.toString().toLowerCase(Locale.ROOT);
                     }
                     break;
             }

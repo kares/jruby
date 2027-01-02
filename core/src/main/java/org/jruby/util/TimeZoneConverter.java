@@ -26,6 +26,7 @@
 
 package org.jruby.util;
 
+import java.util.Locale;
 import java.util.List;
 
 /**
@@ -388,7 +389,7 @@ public class TimeZoneConverter {
      * Ports date_zone_to_diff from ext/date/date_parse.c in MRI 2.3.1 under BSDL.
      */
     public static int dateZoneToDiff(String zone) {
-        String z = zone.toLowerCase();
+        String z = zone.toLowerCase(Locale.ROOT);
 
         final boolean dst;
         if (z.endsWith(" daylight time")) {

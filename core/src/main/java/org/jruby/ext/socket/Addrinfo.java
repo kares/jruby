@@ -37,6 +37,7 @@ import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.SocketAddress;
 import java.net.UnknownHostException;
+import java.util.Locale;
 import java.util.Arrays;
 
 import static jnr.constants.platform.AddressFamily.AF_INET;
@@ -345,9 +346,9 @@ public class Addrinfo extends RubyObject {
         }
         
         if ((pfamily == PF_INET || pfamily == PF_INET6) && (sock == SOCK_STREAM || sock == SOCK_DGRAM)) {
-            val.append(" ").append(protocol.getName().toUpperCase());
+            val.append(" ").append(protocol.getName().toUpperCase(Locale.ROOT));
         } else if (sock != null) {
-            val.append(" ").append(sock.name().toUpperCase());
+            val.append(" ").append(sock.name().toUpperCase(Locale.ROOT));
         } else if (protocol != null && protocol.getProto() != 0) {
             val.append(" ").append(String.format("UNKNOWN PROTOCOL(%d)", protocol.getProto()));
         }

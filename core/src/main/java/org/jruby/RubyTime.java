@@ -211,7 +211,7 @@ public class RubyTime extends RubyObject {
         }
 
         if (zone.length() == 3) {
-            switch (zone.toUpperCase()) {
+            switch (zone.toUpperCase(Locale.ROOT)) {
                 // joda-time disallows use of three-letter time zone IDs.
                 // Since MRI accepts these values, we need to translate them.
                 case "MET": zone = "CET"; break;

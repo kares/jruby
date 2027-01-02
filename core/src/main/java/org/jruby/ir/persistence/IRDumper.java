@@ -66,6 +66,7 @@ import org.jruby.util.cli.Options;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.lang.reflect.Field;
+import java.util.Locale;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -252,7 +253,7 @@ public class IRDumper extends IRVisitor {
 
     @Override
     public void visit(Instr instr) {
-        printAnsi(INSTR_COLOR, instr.getOperation().toString().toLowerCase());
+        printAnsi(INSTR_COLOR, instr.getOperation().toString().toLowerCase(Locale.ROOT));
 
         boolean comma = false;
 

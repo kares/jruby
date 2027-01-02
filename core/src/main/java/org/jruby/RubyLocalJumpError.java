@@ -28,6 +28,8 @@
 
 package org.jruby;
 
+import java.util.Locale;
+
 import org.jruby.anno.JRubyMethod;
 import org.jruby.anno.JRubyClass;
 import org.jruby.exceptions.LocalJumpError;
@@ -50,7 +52,7 @@ public class RubyLocalJumpError extends RubyStandardError {
         
         @Override
         public String toString() {
-            return super.toString().toLowerCase();
+            return super.toString().toLowerCase(Locale.ROOT);
         }
     }
     

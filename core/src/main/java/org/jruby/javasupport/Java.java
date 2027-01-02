@@ -37,6 +37,7 @@ package org.jruby.javasupport;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Member;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -899,7 +900,7 @@ public class Java implements Library {
         if ( "Default".equals(name) ) packageName = "";
         else {
             Matcher match = CAMEL_CASE_PACKAGE_SPLITTER.matcher(name);
-            packageName = match.replaceAll("$1.$2").toLowerCase();
+            packageName = match.replaceAll("$1.$2").toLowerCase(Locale.ROOT);
         }
         return createPackageModule(context, javaModule, name, packageName);
     }

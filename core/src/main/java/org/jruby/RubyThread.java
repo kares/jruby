@@ -45,6 +45,7 @@ import java.nio.channels.SelectionKey;
 import java.nio.channels.Selector;
 import java.nio.channels.WritableByteChannel;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Objects;
@@ -209,7 +210,7 @@ public class RubyThread extends RubyObject implements ExecutionContext {
         public final ByteList bytes;
 
         Status() {
-            bytes = new ByteList(toString().toLowerCase().getBytes(RubyEncoding.UTF8), false);
+            bytes = new ByteList(toString().toLowerCase(Locale.ROOT).getBytes(RubyEncoding.UTF8), false);
         }
     }
 
@@ -1941,7 +1942,7 @@ public class RubyThread extends RubyObject implements ExecutionContext {
                 }
                 // fall through
             default:
-                return status.name().toLowerCase();
+                return status.name().toLowerCase(Locale.ROOT);
         }
     }
 

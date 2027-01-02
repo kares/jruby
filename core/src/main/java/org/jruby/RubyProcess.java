@@ -78,6 +78,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.lang.reflect.Method;
+import java.util.Locale;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -945,11 +946,11 @@ public class RubyProcess {
 
         switch (casetype) {
             case 0:
-                if (!name.equals(name.toUpperCase())) return -1;
+                if (!name.equals(name.toUpperCase(Locale.ROOT))) return -1;
             break;
 
             case 1:
-                if (!name.equals(name.toLowerCase())) return -1;
+                if (!name.equals(name.toLowerCase(Locale.ROOT))) return -1;
             break;
 
             default:
