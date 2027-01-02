@@ -227,8 +227,8 @@ public class VariableTableManager {
             
             getVariableAccessorForJavaMappedVar("@" + config.name,
                     unwrap,
-                    fieldType,
                     unwrapType,
+                    fieldType,
                     RubyObjectSpecializer.LOOKUP.findGetter(reifiedClass, config.name, fieldType),
                     RubyObjectSpecializer.LOOKUP.findSetter(reifiedClass, config.name, fieldType));
         } catch (NoSuchFieldException e) {
