@@ -317,9 +317,9 @@ public class RubyBignum extends RubyInteger implements SimpleHash {
     @Override
     public IRubyObject truncate(ThreadContext context, IRubyObject arg){
         BigInteger self = value;
-        if (self.compareTo(BigInteger.ZERO) == 1){
+        if (self.signum() > 0) {
             return floor(context, arg);
-        } else if (self.compareTo(BigInteger.ZERO) == -1){
+        } else if (self.signum() < 0) {
             return ceil(context, arg);
         } else {
             return this;
@@ -333,13 +333,13 @@ public class RubyBignum extends RubyInteger implements SimpleHash {
     public RubyArray digits(ThreadContext context, IRubyObject baseArg) {
         BigInteger self = value;
 
-        if (self.compareTo(BigInteger.ZERO) == -1) throw context.runtime.newMathDomainError("out of domain");
+        if (self.signum() < 0) throw context.runtime.newMathDomainError("out of domain");
 
         RubyInteger base = Convert.toInteger(context, baseArg);
         BigInteger bigBase = base instanceof RubyBignum bignum ? bignum.value : long2big(base.asLong(context));
 
         if (bigBase.signum() == -1) throw argumentError(context, "negative radix");
-        if (bigBase.compareTo(BigInteger.valueOf(2)) == -1) throw argumentError(context, "invalid radix: " + bigBase);
+        if (bigBase.compareTo(BigInteger.valueOf(2)) < 0) throw argumentError(context, "invalid radix: " + bigBase);
         if (self.signum() == 0) return newArray(context, asFixnum(context, 0));
         if (self.signum() <= 0) return newEmptyArray(context);
 
@@ -645,7 +645,7 @@ public class RubyBignum extends RubyInteger implements SimpleHash {
         final double d;
         if (other instanceof RubyFloat flote) {
             d = flote.value;
-            if (compareTo(asFixnum(context, 0)) == -1 && d != Math.round(d)) {
+            if (compareTo(asFixnum(context, 0)) < 0 && d != Math.round(d)) {
                 RubyComplex complex = RubyComplex.newComplexRaw(context.runtime, this);
                 return sites(context).op_exp.call(context, complex, complex, other);
             }
