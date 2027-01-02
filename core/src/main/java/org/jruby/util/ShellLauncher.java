@@ -427,7 +427,6 @@ public class ShellLauncher {
                     }
                 } catch (SecurityException se) {
                     // Security prevented accessing this PATH entry, proceed to next
-                    continue;
                 }
             }
         } else {

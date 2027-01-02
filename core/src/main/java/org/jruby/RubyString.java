@@ -2820,13 +2820,10 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
             }
 
             // FIXME: Can't use Encoding.isAscii because it does not treat int as unsigned 32-bit
-            if ((enc == resultEnc && enc.isPrint(c)) || (asciiCompat && (c < 128 && c > 0) && enc.isPrint(c))) {
-                continue;
-            } else {
+            if (!((enc == resultEnc && enc.isPrint(c)) || (asciiCompat && (c < 128 && c > 0) && enc.isPrint(c)))) {
                 if (p - n > prev) result.cat(bytes, prev, p - n - prev);
                 Sprintf.sprintf(context.runtime, result.getByteList() , StringSupport.escapedCharFormat(c, isUnicode), (c & 0xFFFFFFFFL));
                 prev = p;
-                continue;
             }
         }
 
@@ -7303,7 +7300,6 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
                         for (; clen > 1; clen--) {
                             ret = enc.length(pBytes, q, q + clen);
                             if (MBCLEN_NEEDMORE_P(ret)) break;
-                            if (MBCLEN_INVALID_P(ret)) continue;
                         }
                     }
                     if (repBytes != null) {
@@ -7416,7 +7412,6 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
                         for (; clen > mbminlen; clen-=mbminlen) {
                             ret = enc.length(pBytes, q, q + clen);
                             if (MBCLEN_NEEDMORE_P(ret)) break;
-                            if (MBCLEN_INVALID_P(ret)) continue;
                         }
                     }
                     if (repBytes != null) {

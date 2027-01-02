@@ -40,7 +40,7 @@ public final class ReferenceReaper {
                 } catch (InterruptedException ex) {
                     break;
                 } catch (Throwable t) {
-                    continue;
+                    // ignore errors from finalizer runnables and keep reaping
                 }
             }
         }

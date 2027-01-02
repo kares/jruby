@@ -3897,8 +3897,6 @@ public class RubyIO extends RubyObject implements IOEncodable, Closeable, Flusha
                     if (!StringSupport.MBCLEN_CHARFOUND_P(r)) throw argumentError(context, "invalid byte sequence in " + enc);
                     c = enc.mbcToCode(cbuf, 0, p);
                     block.yield(context, asFixnum(context, c));
-                } else {
-                    continue;
                 }
             }
         } finally {
