@@ -684,8 +684,6 @@ public class RubyStruct extends RubyObject {
             return context.fals;
         }
 
-        if (other == this) return context.tru;
-
         return RecursiveComparator.compare(context, sites(context).op_equal, this, other, true);
     }
 

@@ -158,7 +158,7 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
     static void formatSignedNumber(ByteList out, long value, long second, int width, char padder) {
         if (padder == '0') {
             if (value == 0) {
-                out.append(value == 0 && second < 0 ? '-' : '+'); // -0 needs to be -0
+                out.append(second < 0 ? '-' : '+'); // -0 needs to be -0
                 padding(out, 0, width - 1, padder);
             } else if (value > 0) {
                 String num = Long.toString(value);
@@ -174,7 +174,7 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
         } else {
             String num = Long.toString(value);
             if (value == 0) {
-                out.append(value == 0 && second < 0 ? '-' : '+'); // -0 needs to be -0
+                out.append(second < 0 ? '-' : '+'); // -0 needs to be -0
             } else if (value > 0) {
                 padding(out, num.length(), width - 1, padder);
                 out.append('+');
