@@ -132,7 +132,7 @@ public class JRubyClassLoader extends ClassDefiningJRubyClassLoader {
         if (dirName != null) return dirName;
         try {
             String processName = ManagementFactory.getRuntimeMXBean().getName();
-            return tempDirName = TEMP_DIR_PREFIX + processName.split("@")[0]; // jruby-PID
+            return tempDirName = TEMP_DIR_PREFIX + processName.split("@", 2)[0]; // jruby-PID
         }
         catch (Throwable ex) {
             LOG.debug(ex); // e.g. java.lang.management classes not available (on Android)

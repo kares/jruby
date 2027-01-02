@@ -2252,7 +2252,7 @@ public class Helpers {
     }
 
     public static StaticScope restoreScope(String descriptor, StaticScope enclosingScope) {
-        String[] bits = descriptor.split(";");
+        String[] bits = descriptor.split(";", -1);
 
         StaticScope.Type type = StaticScope.Type.fromOrdinal(Integer.parseInt(bits[0]));
         String file = bits[1];

@@ -1881,7 +1881,7 @@ public class RubyBigDecimal extends RubyNumeric implements SimpleHash {
                 precision = plainString.replace("-", "").length();
             } else {
                 // integer and fraction
-                String[] params = plainString.split("\\.");
+                String[] params = plainString.split("\\.", 2);
                 if (new BigDecimal(params[1]).equals(BigDecimal.ZERO)) {
                     // special case
                     precision = params[0].replace("-", "").length();

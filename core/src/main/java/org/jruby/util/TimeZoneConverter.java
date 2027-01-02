@@ -442,7 +442,7 @@ public class TimeZoneConverter {
 
         } else if (z.indexOf(',') != -1 || z.indexOf('.') != -1) {
             // TODO min = Rational(fr.to_i, 10**fr.size) * 60
-            String[] splited = z.split("[\\.,]");
+            String[] splited = z.split("[\\.,]", 2);
             hour = Integer.parseInt(splited[0]);
             min = (int) (Integer.parseInt(splited[1]) * 60 / Math.pow(10, splited[1].length()));
 

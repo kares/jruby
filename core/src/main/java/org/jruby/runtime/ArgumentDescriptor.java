@@ -125,7 +125,7 @@ public class ArgumentDescriptor {
     public static ArgumentDescriptor[] decode(Ruby runtime, String encodedDescriptors) {
         if (encodedDescriptors.isEmpty()) return EMPTY_ARRAY;
 
-        String[] encodedStringDescriptors = encodedDescriptors.split(ENCODING_DELIMETER);
+        String[] encodedStringDescriptors = encodedDescriptors.split(ENCODING_DELIMETER, -1);
         int length = encodedStringDescriptors.length;
 
         ArgumentDescriptor[] descriptors = new ArgumentDescriptor[length];

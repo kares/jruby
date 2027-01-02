@@ -67,7 +67,7 @@ public record CallArgument(int index, Type type, Identifier identifier) {
     }
 
     public static CallArgument decodeSingle(String encoded) {
-        String[] split = encoded.split(":");
+        String[] split = encoded.split(":", 3);
         return new CallArgument(Integer.parseInt(split[0]), Type.forSigil(split[1].charAt(0)), Identifier.forName(split[2]));
     }
 

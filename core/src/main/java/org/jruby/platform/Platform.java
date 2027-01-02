@@ -105,8 +105,8 @@ public abstract class Platform {
             String versionString = SafePropertyAccessor.getProperty("java.version");
             if (versionString != null) {
                 // remove additional version identifiers, e.g. -ea
-                versionString = versionString.split("-|\\+")[0];
-                String[] v = versionString.split("\\.");
+                versionString = versionString.split("-|\\+", 2)[0];
+                String[] v = versionString.split("\\.", -1);
                 if (v[0].equals("1")) {
                     // Pre Java 9, 1.x style
                     version = Integer.valueOf(v[1]);

@@ -796,7 +796,7 @@ public class ArgumentProcessor {
         Object maybePath = config.getEnvironment().get("PATH");
         if (maybePath != null) {
             String path = maybePath.toString();
-            String[] paths = path.split(File.pathSeparator);
+            String[] paths = path.split(File.pathSeparator, -1);
             for (int i = 0; i < paths.length; i++) {
                 result = resolve(new File(paths[i]).getAbsolutePath(), scriptName);
                 if (result != null) return result;
