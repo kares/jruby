@@ -290,7 +290,7 @@ public class StringTerm extends StrTerm {
                     }
                 }
             } else if (!lexer.isASCII(c)) {
-nonascii:       hasNonAscii = true; // Label for comparison with MRI only.
+                /* nonascii: */ hasNonAscii = true; // Label for comparison with MRI only.
                 if (!encodingDetermined[0]) {
                     encodingDetermined[0] = true;
                     buffer.setEncoding(lexer.getEncoding());

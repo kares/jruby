@@ -1007,7 +1007,7 @@ public class Sprintf {
                 case 'e':
                 case 'G':
                 case 'g':
-                float_value: {
+                /* float_value */ {
                     arg = args.getArg();
 
                     double fval = RubyKernel.new_float(context, arg).asDouble(context);

@@ -422,7 +422,6 @@ public class SelectExecutor {
 //            timeout = &wait_rest;
 //        }
 
-        retry:
         lerrno = 0;
 
         try {
