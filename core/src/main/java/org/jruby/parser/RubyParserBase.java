@@ -1285,13 +1285,13 @@ public abstract class RubyParserBase {
 
     public Node gettable(ByteList id) {
         int loc = lexer.getRubySourceline();
-        if (id.equals(SELF)) return new SelfNode(loc);
+        if (id.equals(SELF.bytes)) return new SelfNode(loc);
         if (id.equals(NIL)) return new NilNode(loc);
-        if (id.equals(TRUE)) return new TrueNode(loc);
-        if (id.equals(FALSE)) return new FalseNode(loc);
-        if (id.equals(__FILE__)) return new FileNode(loc, new ByteList(lexer.getFile().getBytes()));
-        if (id.equals(__LINE__)) return new FixnumNode(loc, loc);
-        if (id.equals(__ENCODING__)) return new EncodingNode(loc, lexer.getEncoding());
+        if (id.equals(TRUE.bytes)) return new TrueNode(loc);
+        if (id.equals(FALSE.bytes)) return new FalseNode(loc);
+        if (id.equals(__FILE__.bytes)) return new FileNode(loc, new ByteList(lexer.getFile().getBytes()));
+        if (id.equals(__LINE__.bytes)) return new FixnumNode(loc, loc);
+        if (id.equals(__ENCODING__.bytes)) return new EncodingNode(loc, lexer.getEncoding());
 
         RubySymbol name = symbolID(id);
 
