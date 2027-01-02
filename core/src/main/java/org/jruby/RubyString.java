@@ -648,7 +648,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
 
         if ( rubyInt == null ) {
             Encoding javaExtEncoding = runtime.getEncodingService().getJavaDefault();
-            return RubyString.newString(runtime, new ByteList(str.getBytes(), javaExtEncoding));
+            return RubyString.newString(runtime, new ByteList(str.getBytes(Charset.defaultCharset()), javaExtEncoding));
         }
         return RubyString.newString(runtime,  new ByteList(RubyEncoding.encode(str, rubyInt), internal));
     }
