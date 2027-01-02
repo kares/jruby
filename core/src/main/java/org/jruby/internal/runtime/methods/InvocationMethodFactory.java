@@ -826,9 +826,7 @@ public class InvocationMethodFactory extends MethodFactory implements Opcodes {
                 }
 
                 //call post method stuff (exception raised)
-                if (!callConfig.isNoop()) {
-                    invokeCallConfigPost(method, superClass, callConfig);
-                }
+                invokeCallConfigPost(method, superClass, callConfig);
 
                 // rethrow exception
                 method.athrow(); // rethrow it

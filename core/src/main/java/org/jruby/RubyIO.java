@@ -2855,10 +2855,6 @@ public class RubyIO extends RubyObject implements IOEncodable, Closeable, Flusha
             } else {
                 close_on_exec_set(context, context.fals);
             }
-        } else if (realCmd == Fcntl.F_GETFL.intValue()) {
-            return asFixnum(context,
-                    (fptr.isBlocking() ? 0 : OpenFlags.O_NONBLOCK.intValue()) |
-                            (close_on_exec_p(context).isTrue() ? FD_CLOEXEC : 0));
         } else {
             throw runtime.newNotImplementedError("JRuby only supports F_SETFL and F_GETFL with NONBLOCK for fcntl/ioctl");
         }

@@ -1096,7 +1096,7 @@ public final class Ruby implements Constantizable {
                     }
                 }
             }
-            if (compile && script == null) {
+            if (script == null) {
                 // IR JIT does not handle all scripts yet, so let those that fail run in interpreter instead
                 // FIXME: restore error once JIT should handle everything
             }

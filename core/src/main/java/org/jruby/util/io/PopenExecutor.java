@@ -103,7 +103,7 @@ public class PopenExecutor {
         String[] errmsg = { null };
         ExecArg eargp = execargNew(context, argv, context.nil, true, false);
         execargFixup(context, eargp);
-        IRubyObject fail_str = eargp.use_shell ? eargp.command_name : eargp.command_name;
+        IRubyObject fail_str = eargp.command_name;
 
         PopenExecutor executor = new PopenExecutor();
         pid = executor.spawnProcess(context, eargp, errmsg);
@@ -177,7 +177,7 @@ public class PopenExecutor {
     long spawnProcess(ThreadContext context, ExecArg eargp, String[] errmsg) {
         prefork(context);
 
-        RubyString prog = eargp.use_shell ? eargp.command_name : eargp.command_name;
+        RubyString prog = eargp.command_name;
         ExecArg sarg = new ExecArg();
 
         String progString;
@@ -703,7 +703,7 @@ public class PopenExecutor {
     @CRuby(value = "pipe_open", file = "io.c")
     private RubyIO pipeOpen(ThreadContext context, ExecArg eargp, String modestr, int fmode, IOEncodable convconfig) {
         final Ruby runtime = context.runtime;
-        IRubyObject prog = eargp != null ? (eargp.use_shell ? eargp.command_name : eargp.command_name) : null;
+        IRubyObject prog = eargp != null ? eargp.command_name : null;
         long pid;
         OpenFile fptr;
         RubyIO port;
@@ -1774,7 +1774,7 @@ public class PopenExecutor {
         if (exception.isTrue()) {
             eargp.exception = true;
         }
-        ret = eargp.use_shell ? eargp.command_name : eargp.command_name;
+        ret = eargp.command_name;
         return ret;
     }
 
@@ -1929,10 +1929,7 @@ public class PopenExecutor {
         prog = prog.export(context);
         // need to use shell
         eargp.use_shell = argc == 0 || eargp.chdirGiven;
-        if (eargp.use_shell)
-            eargp.command_name = prog;
-        else
-            eargp.command_name = prog;
+        eargp.command_name = prog;
 
         if (!Platform.IS_WINDOWS) {
             if (eargp.use_shell) {

@@ -1996,8 +1996,6 @@ public class IRBuilderPrism extends IRBuilder<Node, DefNode, WhenNode, RescueNod
         // FIXME: could see errors since this is missing whatever is YARP args{cat,push}?
         if (node instanceof StatementsNode stmts) {
             buildWhenValues(eqqResult, stmts.body, testValue, bodyLabel, seenLiterals, origLocs);
-        } else if (node instanceof SplatNode) {
-            buildWhenValue(eqqResult, testValue, bodyLabel, node, seenLiterals, origLocs, true);
         } else {
             buildWhenValue(eqqResult, testValue, bodyLabel, node, seenLiterals, origLocs, true);
         }
