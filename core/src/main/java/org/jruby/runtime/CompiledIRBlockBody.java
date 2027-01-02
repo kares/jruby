@@ -12,6 +12,8 @@ public class CompiledIRBlockBody extends IRBlockBody {
     protected final MethodHandle handle;
     protected final MethodHandle callHandle;
     protected final MethodHandle yieldDirectHandle;
+    // scalar entry of single-argument blocks (or null), handle adapts the args array to it
+    protected final MethodHandle yieldOneValueDirectHandle;
     protected MethodHandle normalYieldHandle;
     protected MethodHandle normalYieldSpecificHandle;
     protected MethodHandle normalYieldUnwrapHandle;
@@ -20,7 +22,19 @@ public class CompiledIRBlockBody extends IRBlockBody {
     public CompiledIRBlockBody(MethodHandle handle, StaticScope scope, String file, int line, String encodedArgumentDescriptors, long encodedSignature) {
         super(scope, file, line, Signature.decode(encodedSignature));
 
-        // evalType copied (shared) on MixedModeIRBlockBody#completeBuild
+        if (handle.type().parameterType(4) == IRubyObject.class) { // single-argument block compiled with a scalar arg0
+            this.yieldOneValueDirectHandle = MethodHandles.insertArguments(
+                    MethodHandles.insertArguments(handle, 2, scope),
+                    4,
+                    Block.NULL_BLOCK);
+            handle = MethodHandles.permuteArguments(
+                    MethodHandles.collectArguments(handle, 4, ONE_ARG),
+                    handle.type().changeParameterType(4, IRubyObject[].class),
+                    0, 1, 2, 3, 0, 1, 4, 5);
+        } else {
+            this.yieldOneValueDirectHandle = null;
+        }
+
         this.handle = handle;
         MethodHandle callHandle = MethodHandles.insertArguments(handle, 2, scope, null);
         // This is gross and should be done in IR rather than in the handles.
@@ -54,6 +68,15 @@ public class CompiledIRBlockBody extends IRBlockBody {
 
     private static IRubyObject[] wrapValue(IRubyObject value) { return new IRubyObject[] {value}; }
 
+    private static final MethodHandle ONE_ARG = Binder
+            .from(IRubyObject.class, ThreadContext.class, Block.class, IRubyObject[].class)
+            .invokeStaticQuiet(LOOKUP, CompiledIRBlockBody.class, "oneArg");
+
+    // args array entry of a single-argument block: what PrepareSingleBlockArgInstr does, then the first arg
+    private static IRubyObject oneArg(ThreadContext context, Block selfBlock, IRubyObject[] args) {
+        return IRRuntimeHelpers.getPreArgSafe(context, IRRuntimeHelpers.prepareSingleBlockArgs(context, selfBlock, args), 0);
+    }
+
     @Override
     public ArgumentDescriptor[] getArgumentDescriptors() {
         return ArgumentDescriptor.decode(scope.getModule().getRuntime(), encodedArgumentDescriptors);
@@ -68,9 +91,6 @@ public class CompiledIRBlockBody extends IRBlockBody {
         return callHandle;
     }
 
-//    protected volatile MethodHandle yieldTwoValuesHandle;
-//    protected volatile MethodHandle yieldThreeValuesHandle;
-//
     public MethodHandle getNormalYieldSpecificHandle() {
         MethodHandle normalYieldSpecificHandle = this.normalYieldSpecificHandle;
         if (normalYieldSpecificHandle != null) return normalYieldSpecificHandle;
@@ -84,6 +104,10 @@ public class CompiledIRBlockBody extends IRBlockBody {
     public MethodHandle getNormalYieldHandle() {
         MethodHandle normalYieldHandle = this.normalYieldHandle;
         if (normalYieldHandle != null) return normalYieldHandle;
+
+        if (yieldOneValueDirectHandle != null) { // single arg blocks avoid the WRAP_VALUE boxing
+            return this.normalYieldHandle = MethodHandles.insertArguments(yieldOneValueDirectHandle, 2, (IRubyObject) null);
+        }
 
         return this.normalYieldHandle = Binder.from(IRubyObject.class, ThreadContext.class, Block.class, IRubyObject.class)
                 .filter(2, WRAP_VALUE)
@@ -102,38 +126,6 @@ public class CompiledIRBlockBody extends IRBlockBody {
                 .append(Block.class, Block.NULL_BLOCK)
                 .invoke(handle);
     }
-//
-//    public MethodHandle getYieldTwoValuesHandle() {
-//        MethodHandle yieldTwoValuesHandle = this.yieldTwoValuesHandle;
-//        if (yieldTwoValuesHandle != null) return yieldTwoValuesHandle;
-//
-//        return this.yieldTwoValuesHandle = Binder.from(IRubyObject.class, ThreadContext.class, Block.class, IRubyObject.class, IRubyObject.class)
-//                .foldVoid(SET_NORMAL)
-//                .fold(FOLD_METHOD1)
-//                .fold(FOLD_TYPE1)
-//                .collect(5, IRubyObject[].class)
-//                .insert(5, new Class[] {StaticScope.class, IRubyObject.class},
-//                        getStaticScope(), null)
-//                .append(new Class[] {Block.class}, Block.NULL_BLOCK)
-//                .permute(2, 3, 4, 5, 6, 7, 1, 0)
-//                .invoke(handle);
-//    }
-//
-//    public MethodHandle getYieldThreeValuesHandle() {
-//        MethodHandle yieldThreeValuesHandle = this.yieldThreeValuesHandle;
-//        if (yieldThreeValuesHandle != null) return yieldThreeValuesHandle;
-//
-//        return this.yieldThreeValuesHandle = Binder.from(IRubyObject.class, ThreadContext.class, Block.class, IRubyObject.class, IRubyObject.class, IRubyObject.class)
-//                .foldVoid(SET_NORMAL)
-//                .fold(FOLD_METHOD1)
-//                .fold(FOLD_TYPE1)
-//                .collect(5, IRubyObject[].class)
-//                .insert(5, new Class[] {StaticScope.class, IRubyObject.class},
-//                        getStaticScope(), null)
-//                .append(new Class[] {Block.class}, Block.NULL_BLOCK)
-//                .permute(2, 3, 4, 5, 6, 7, 1, 0)
-//                .invoke(handle);
-//    }
 
     @Override
     protected IRubyObject callDirect(ThreadContext context, Block block, IRubyObject[] args, Block blockArg) {
@@ -149,6 +141,27 @@ public class CompiledIRBlockBody extends IRBlockBody {
     protected IRubyObject yieldDirect(ThreadContext context, Block block, IRubyObject[] args, IRubyObject self) {
         try {
             return (IRubyObject) yieldDirectHandle.invokeExact(context, block, self, args);
+        } catch (Throwable t) {
+            Helpers.throwException(t);
+            return null; // not reached
+        }
+    }
+
+    @Override
+    public IRubyObject yieldSpecific(ThreadContext context, Block block, IRubyObject arg0) {
+        // a single-argument block takes an Array as is, the unwrap would only wrap it again
+        if (yieldOneValueDirectHandle != null) return yieldDirect(context, block, arg0, null);
+
+        return super.yieldSpecific(context, block, arg0);
+    }
+
+    @Override
+    protected IRubyObject yieldDirect(ThreadContext context, Block block, IRubyObject value, IRubyObject self) {
+        MethodHandle yieldOneValue = this.yieldOneValueDirectHandle;
+        if (yieldOneValue == null) return super.yieldDirect(context, block, value, self); // boxes
+
+        try {
+            return (IRubyObject) yieldOneValue.invokeExact(context, block, self, value);
         } catch (Throwable t) {
             Helpers.throwException(t);
             return null; // not reached

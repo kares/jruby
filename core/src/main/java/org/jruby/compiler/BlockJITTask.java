@@ -85,10 +85,9 @@ class BlockJITTask extends JITCompiler.Task {
         // successfully got back a jitted body
         String jittedName = methodContext.getVariableName();
 
-        // blocks only have variable-arity
         body.completeBuild(context,
                 new CompiledIRBlockBody(
-                        JITCompiler.PUBLIC_LOOKUP.findStatic(sourceClass, jittedName, JVMVisitor.CLOSURE_SIGNATURE.type()),
+                        JITCompiler.PUBLIC_LOOKUP.findStatic(sourceClass, jittedName, JVMVisitor.closureSignature(closure).type()),
                         scope,
                         closure.getFile(),
                         closure.getLine(),
