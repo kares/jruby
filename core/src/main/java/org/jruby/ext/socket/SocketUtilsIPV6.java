@@ -98,7 +98,7 @@ public class SocketUtilsIPV6 {
                 String mappedIPv4Part = string.substring(lastColon + 1);
 
                 if (mappedIPv4Part.contains(".")) {
-                    String[] dotSplits = Pattern.compile("\\.").split(mappedIPv4Part);
+                    String[] dotSplits = Pattern.compile("\\.").split(mappedIPv4Part, -1);
                     if (dotSplits.length != 4) {
                         throw new IllegalArgumentException(String.format("can not parse [%s]", string));
                     }
