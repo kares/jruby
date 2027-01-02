@@ -26,6 +26,8 @@
 
 package org.jruby;
 
+import java.nio.charset.StandardCharsets;
+
 import org.jruby.anno.CRuby;
 import org.jruby.anno.JRubyClass;
 import org.jruby.anno.JRubyMethod;
@@ -125,11 +127,11 @@ public class RubyChain extends RubyObject {
 
         ByteList str = new ByteList();
         str.append('#').append('<');
-        str.append(getMetaClass().getRealClass().getName(context).getBytes());
+        str.append(getMetaClass().getRealClass().getName(context).getBytes(StandardCharsets.UTF_8));
         str.append(':').append(' ');
 
         if (enums == null) {
-            str.append("uninitialized>".getBytes());
+            str.append("uninitialized>".getBytes(StandardCharsets.UTF_8));
             return RubyString.newStringLight(context.runtime, str);
         }
 

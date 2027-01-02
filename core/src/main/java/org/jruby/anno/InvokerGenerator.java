@@ -29,6 +29,7 @@
 
 package org.jruby.anno;
 
+import java.nio.charset.StandardCharsets;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -54,7 +55,7 @@ public class InvokerGenerator {
     public static void main(String[] args) throws Exception {
         final FileReader fileReader;
         try {
-            fileReader = new FileReader(args[0]);
+            fileReader = new FileReader(args[0], StandardCharsets.UTF_8);
         }
         catch (FileNotFoundException e) {
             System.err.println(args[0] + " - not found. skip generator." );

@@ -29,6 +29,7 @@
  */
 package org.jruby.embed.internal;
 
+import java.nio.charset.Charset;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.lang.invoke.MethodHandles;
@@ -100,9 +101,9 @@ public class LocalContext {
             synchronized(this) {
                 if (attributes == null) {
                     attributes = new HashMap<AttributeName, Object>();
-                    attributes.put(AttributeName.READER, new InputStreamReader(System.in));
-                    attributes.put(AttributeName.WRITER, new PrintWriter(System.out, true));
-                    attributes.put(AttributeName.ERROR_WRITER, new PrintWriter(System.err, true));
+                    attributes.put(AttributeName.READER, new InputStreamReader(System.in, Charset.defaultCharset()));
+                    attributes.put(AttributeName.WRITER, new PrintWriter(System.out, true, Charset.defaultCharset()));
+                    attributes.put(AttributeName.ERROR_WRITER, new PrintWriter(System.err, true, Charset.defaultCharset()));
                 }
             }
         }

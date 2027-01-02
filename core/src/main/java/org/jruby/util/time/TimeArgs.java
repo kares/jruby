@@ -1,5 +1,7 @@
 package org.jruby.util.time;
 
+import java.util.Locale;
+
 import org.joda.time.Chronology;
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
@@ -220,7 +222,7 @@ public class TimeArgs {
         IRubyObject tmp = _month.checkStringType();
 
         if (!tmp.isNil()) {
-            String monthStr = tmp.toString().toLowerCase();
+            String monthStr = tmp.toString().toLowerCase(Locale.ROOT);
 
             if (monthStr.length() == 3) {
                 switch (monthStr) {

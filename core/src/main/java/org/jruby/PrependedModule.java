@@ -65,12 +65,7 @@ public class PrependedModule extends RubyClass implements DelegatedModule {
         prependedClass.methodLocation = this;
 
         Map<String, DynamicMethod> methods = getMethods();
-        for (Map.Entry<String, DynamicMethod> entry : methods.entrySet()) {
-            DynamicMethod method = entry.getValue();
-            if (moveRefinedMethod(entry.getKey(), method, prependedClass)) {
-                methods.remove(entry.getKey());
-            }
-        }
+        methods.entrySet().removeIf(entry -> moveRefinedMethod(entry.getKey(), entry.getValue(), prependedClass));
     }
 
     /**

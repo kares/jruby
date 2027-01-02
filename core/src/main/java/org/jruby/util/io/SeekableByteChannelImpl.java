@@ -70,7 +70,7 @@ public final class SeekableByteChannelImpl extends AbstractInterruptibleChannel
     // SeekableByteChannel interface :
 
     public long position() {
-        return pos(in) - mark;
+        return (long) pos(in) - mark;
     }
 
     public synchronized SeekableByteChannel position(long newPosition) throws IOException {

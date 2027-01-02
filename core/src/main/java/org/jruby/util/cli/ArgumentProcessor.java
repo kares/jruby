@@ -42,6 +42,7 @@ import org.jruby.util.StringSupport;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -552,7 +553,7 @@ public class ArgumentProcessor {
 
                             } else {
                                 try {
-                                    config.setProfilingMode(RubyInstanceConfig.ProfilingMode.valueOf(profilingMode.toUpperCase()));
+                                    config.setProfilingMode(RubyInstanceConfig.ProfilingMode.valueOf(profilingMode.toUpperCase(Locale.ROOT)));
                                 } catch (IllegalArgumentException e) {
                                     throw new MainExitException(1, String.format("jruby: unknown profiler mode \"%s\"", profilingMode));
                                 }
@@ -795,7 +796,7 @@ public class ArgumentProcessor {
         Object maybePath = config.getEnvironment().get("PATH");
         if (maybePath != null) {
             String path = maybePath.toString();
-            String[] paths = path.split(File.pathSeparator);
+            String[] paths = path.split(File.pathSeparator, -1);
             for (int i = 0; i < paths.length; i++) {
                 result = resolve(new File(paths[i]).getAbsolutePath(), scriptName);
                 if (result != null) return result;

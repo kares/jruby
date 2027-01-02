@@ -12,6 +12,7 @@ import org.jruby.util.StringSupport;
 import org.objectweb.asm.Handle;
 import org.objectweb.asm.Opcodes;
 
+import java.nio.charset.StandardCharsets;
 import java.lang.invoke.CallSite;
 import java.lang.invoke.ConstantCallSite;
 import java.lang.invoke.MethodHandle;
@@ -181,8 +182,8 @@ public class StringBootstrap {
 
     public static Encoding encodingFromName(String encodingName) {
         Encoding encoding;
-        EncodingDB.Entry entry = EncodingDB.getEncodings().get(encodingName.getBytes());
-        if (entry == null) entry = EncodingDB.getAliases().get(encodingName.getBytes());
+        EncodingDB.Entry entry = EncodingDB.getEncodings().get(encodingName.getBytes(StandardCharsets.UTF_8));
+        if (entry == null) entry = EncodingDB.getAliases().get(encodingName.getBytes(StandardCharsets.UTF_8));
         if (entry == null) throw new RuntimeException("could not find encoding: " + encodingName);
         encoding = entry.getEncoding();
         return encoding;

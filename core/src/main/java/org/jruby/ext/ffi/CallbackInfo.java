@@ -28,6 +28,8 @@
 
 package org.jruby.ext.ffi;
 
+import java.util.Locale;
+
 import org.jruby.Ruby;
 import org.jruby.RubyArray;
 import org.jruby.RubyClass;
@@ -157,12 +159,12 @@ public class CallbackInfo extends Type {
         StringBuilder sb = new StringBuilder(64);
         sb.append("#<FFI::CallbackInfo [ ");
         for (int i = 0; i < parameterTypes.length; ++i) {
-            sb.append(parameterTypes[i].toString().toLowerCase());
+            sb.append(parameterTypes[i].toString().toLowerCase(Locale.ROOT));
             if (i < (parameterTypes.length - 1)) {
                 sb.append(", ");
             }
         }
-        sb.append(" ], ").append(returnType.toString().toLowerCase()).append('>');
+        sb.append(" ], ").append(returnType.toString().toLowerCase(Locale.ROOT)).append('>');
         return newString(context, sb.toString());
     }
     @Override
@@ -170,12 +172,12 @@ public class CallbackInfo extends Type {
         StringBuilder sb = new StringBuilder(64);
         sb.append("CallbackInfo[parameters=[");
         for (int i = 0; i < parameterTypes.length; ++i) {
-            sb.append(parameterTypes[i].toString().toLowerCase());
+            sb.append(parameterTypes[i].toString().toLowerCase(Locale.ROOT));
             if (i < (parameterTypes.length - 1)) {
                 sb.append(", ");
             }
         }
-        sb.append("] return=" + returnType.toString().toLowerCase() + "]");
+        sb.append("] return=" + returnType.toString().toLowerCase(Locale.ROOT) + "]");
         return sb.toString();
     }
 

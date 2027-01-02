@@ -22,6 +22,7 @@ import org.jruby.runtime.ThreadContext;
 import org.jruby.runtime.builtin.IRubyObject;
 import org.jruby.util.ByteList;
 
+import java.nio.charset.StandardCharsets;
 import java.util.EnumSet;
 
 // SSS FIXME: receiver is never used -- being passed in only to meet requirements of CallInstr
@@ -30,7 +31,7 @@ public class UnresolvedSuperInstr extends CallInstr {
     private final boolean isLiteralBlock;
 
     private static final ByteList DYNAMIC_SUPER_TARGET =
-            new ByteList("-dynamic-super_target-".getBytes(), USASCIIEncoding.INSTANCE, false);
+            new ByteList("-dynamic-super_target-".getBytes(StandardCharsets.UTF_8), USASCIIEncoding.INSTANCE, false);
 
     // normal constructor
     public UnresolvedSuperInstr(IRScope scope, Operation op, Variable result, Operand receiver, Operand[] args,

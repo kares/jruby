@@ -5,6 +5,8 @@
 
 package org.jruby.util;
 
+import java.util.Locale;
+
 import org.jcodings.Encoding;
 import org.jcodings.specific.ASCIIEncoding;
 import org.jcodings.specific.EUCJPEncoding;
@@ -63,7 +65,7 @@ public class RegexpOptions implements Cloneable {
     }
     
     public String getKCodeName() {
-        return isKcodeDefault() ? null : getKCode().name().toLowerCase();
+        return isKcodeDefault() ? null : getKCode().name().toLowerCase(Locale.ROOT);
     }    
 
     /**

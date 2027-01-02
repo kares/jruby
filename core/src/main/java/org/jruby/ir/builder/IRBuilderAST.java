@@ -66,6 +66,7 @@ import org.jruby.util.DefinedMessage;
 import org.jruby.util.KeyValuePair;
 import org.jruby.util.cli.Options;
 
+import java.nio.charset.StandardCharsets;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -3138,7 +3139,7 @@ public class IRBuilderAST extends IRBuilder<Node, DefNode, WhenNode, RescueBodyN
                         RubySymbol name = ((INameNode) n).getName();
                         return name == null ? "(null)" : name.idString();
                     }).
-                    collect(Collectors.joining(",")).getBytes());
+                    collect(Collectors.joining(",")).getBytes(StandardCharsets.UTF_8));
         } else { // for loops
 
         }

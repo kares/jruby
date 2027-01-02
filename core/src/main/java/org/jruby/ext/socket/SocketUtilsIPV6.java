@@ -3,6 +3,7 @@ package org.jruby.ext.socket;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /*
@@ -97,7 +98,7 @@ public class SocketUtilsIPV6 {
                 String mappedIPv4Part = string.substring(lastColon + 1);
 
                 if (mappedIPv4Part.contains(".")) {
-                    String[] dotSplits = Pattern.compile("\\.").split(mappedIPv4Part);
+                    String[] dotSplits = Pattern.compile("\\.").split(mappedIPv4Part, -1);
                     if (dotSplits.length != 4) {
                         throw new IllegalArgumentException(String.format("can not parse [%s]", string));
                     }
@@ -359,7 +360,7 @@ public class SocketUtilsIPV6 {
                 }
             }
 
-            return result.toString().toLowerCase();
+            return result.toString().toLowerCase(Locale.ROOT);
         }
 
         private String[] toArrayOfShortStrings() {

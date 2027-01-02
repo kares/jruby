@@ -196,7 +196,7 @@ public class RuntimeCache {
      * @param descriptor The descriptor to use for populating call sites and caches
      */
     public final void initFromDescriptor(String descriptor) {
-        String[] pieces = descriptor.split("\uFFFF");
+        String[] pieces = descriptor.split("\uFFFF", -1);
         CallSite[] sites = new CallSite[pieces.length - 1 / 2];
 
         // if there's no call sites, don't process it

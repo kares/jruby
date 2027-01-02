@@ -1096,7 +1096,7 @@ public final class Ruby implements Constantizable {
                     }
                 }
             }
-            if (compile && script == null) {
+            if (script == null) {
                 // IR JIT does not handle all scripts yet, so let those that fail run in interpreter instead
                 // FIXME: restore error once JIT should handle everything
             }
@@ -1148,7 +1148,7 @@ public final class Ruby implements Constantizable {
 
         if (scriptAndCode != null) {
             if (config.isShowBytecode()) {
-                TraceClassVisitor tracer = new TraceClassVisitor(new PrintWriter(System.err));
+                TraceClassVisitor tracer = new TraceClassVisitor(new PrintWriter(System.err, false, Charset.defaultCharset()));
                 ClassReader reader = new ClassReader(scriptAndCode.bytecode());
                 reader.accept(tracer, 0);
                 return getNil();
@@ -2732,7 +2732,7 @@ public final class Ruby implements Constantizable {
     private byte[] encodeToBytes(String string) {
         Charset charset = getDefaultCharset();
 
-        return charset == null ? string.getBytes() : string.getBytes(charset);
+        return charset == null ? string.getBytes(Charset.defaultCharset()) : string.getBytes(charset);
     }
 
     @Deprecated(since = "9.4.6.0")

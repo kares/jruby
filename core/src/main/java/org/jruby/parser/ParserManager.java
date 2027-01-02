@@ -165,7 +165,7 @@ public class ParserManager {
     private byte[] encodeToBytes(String string) {
         Charset charset = runtime.getDefaultCharset();
 
-        return charset == null ? string.getBytes() : string.getBytes(charset);
+        return charset == null ? string.getBytes(Charset.defaultCharset()) : string.getBytes(charset);
     }
 
     public IRubyObject getLineStub(ThreadContext context, IRubyObject arg) {

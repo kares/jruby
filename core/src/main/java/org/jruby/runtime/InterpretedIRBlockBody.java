@@ -1,5 +1,6 @@
 package org.jruby.runtime;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 
 import org.jruby.Ruby;
@@ -74,7 +75,7 @@ public class InterpretedIRBlockBody extends IRBlockBody implements Compilable<In
             if (IRRuntimeHelpers.shouldPrintIR(closure.getStaticScope().getModule().getRuntime()) && IRRuntimeHelpers.shouldPrintScope(getIRScope())) {
                 ByteArrayOutputStream baos = IRDumper.printIR(closure, false);
 
-                LOG.info("Printing simple IR for " + closure.getId() + ":\n" + new String(baos.toByteArray()));
+                LOG.info("Printing simple IR for " + closure.getId() + ":\n" + new String(baos.toByteArray(), StandardCharsets.UTF_8));
             }
 
             ic = closure.getInterpreterContext();

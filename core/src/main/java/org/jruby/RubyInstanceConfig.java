@@ -380,7 +380,7 @@ public class RubyInstanceConfig {
     }
 
     public byte[] inlineScript() {
-        return inlineScript.toString().getBytes();
+        return inlineScript.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     public InputStream getScriptSource() {
@@ -422,7 +422,7 @@ public class RubyInstanceConfig {
 
     private static InputStream findScript(InputStream is) throws IOException {
         StringBuilder buf = new StringBuilder(64);
-        BufferedReader br = new BufferedReader(new InputStreamReader(is));
+        BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.ISO_8859_1));
 
         boolean foundRubyShebang = false;
         String currentLine;
@@ -445,7 +445,7 @@ public class RubyInstanceConfig {
                 buf.append(currentLine).append('\n');
             }
         } while (!(currentLine == null || currentLine.contains("__END__") || currentLine.contains("\026")));
-        return new BufferedInputStream(new ByteArrayInputStream(buf.toString().getBytes()), 8192);
+        return new BufferedInputStream(new ByteArrayInputStream(buf.toString().getBytes(StandardCharsets.ISO_8859_1)), 8192);
     }
 
     public String displayedFileName() {

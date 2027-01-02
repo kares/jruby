@@ -594,6 +594,6 @@ public final class JITRuntime {
     }
 
     public static boolean isTrue(boolean p1, boolean p2, boolean p3, boolean p4, boolean p5, boolean p6) {
-        return p1 & p2 & p3 & p4 & p5 & p5 & p6;
+        return p1 & p2 & p3 & p4 & p5 & p6;
     }
 }

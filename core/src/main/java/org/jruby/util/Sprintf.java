@@ -28,6 +28,7 @@
 
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
 import java.math.BigInteger;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -1006,7 +1007,7 @@ public class Sprintf {
                 case 'e':
                 case 'G':
                 case 'g':
-                float_value: {
+                /* float_value */ {
                     arg = args.getArg();
 
                     double fval = RubyKernel.new_float(context, arg).asDouble(context);
@@ -1570,7 +1571,7 @@ public class Sprintf {
         if (exponent >= 0) {
             bytes.append('+');
         }
-        bytes.append(Long.toString(exponent).getBytes());
+        bytes.append(Long.toString(exponent).getBytes(StandardCharsets.UTF_8));
         return precision;
     }
 
@@ -1951,7 +1952,7 @@ public class Sprintf {
 
     private static long getExponent(ThreadContext context, IRubyObject value) {
         if (value instanceof RubyBignum bignum) {
-            return bignum.getValue().abs().bitLength() - 1;
+            return bignum.getValue().abs().bitLength() - 1L;
         } else if (value instanceof RubyFixnum fixnum) {
             long lval = fixnum.getValue();
             return lval == Long.MIN_VALUE ? 63 : 63 - Long.numberOfLeadingZeros(Math.abs(lval));

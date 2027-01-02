@@ -944,19 +944,19 @@ public class RubyFile extends RubyIO implements EncodingCapable {
         return fnmatchCommon(context, _pattern, _path, toInt(context, _flags));
     }
 
-    private static RubyBoolean fnmatchCommon(ThreadContext context, IRubyObject _path, IRubyObject _pattern, int flags) {
+    private static RubyBoolean fnmatchCommon(ThreadContext context, IRubyObject _pattern, IRubyObject _path, int flags) {
         boolean braces_match = false;
         boolean extglob = (flags & FNM_EXTGLOB) != 0;
-        ByteList pattern = checkEmbeddedNulls(context, _path.convertToString()).getByteList();
-        ByteList path = checkEmbeddedNulls(context, get_path(context, _pattern)).getByteList();
+        ByteList pattern = checkEmbeddedNulls(context, _pattern.convertToString()).getByteList();
+        ByteList path = checkEmbeddedNulls(context, get_path(context, _path)).getByteList();
 
         if (extglob) {
-            String spattern = _path.asJavaString();
+            String spattern = _pattern.asJavaString();
             ArrayList<String> patterns = Dir.braces(spattern, flags, new ArrayList<>());
 
             boolean matches = false;
             for(int i = 0; i < patterns.size(); i++) {
-                matches |= dir_fnmatch(new ByteList(patterns.get(i).getBytes()), path, flags);
+                matches |= dir_fnmatch(new ByteList(patterns.get(i).getBytes(StandardCharsets.UTF_8)), path, flags);
             }
             braces_match = matches;
         }

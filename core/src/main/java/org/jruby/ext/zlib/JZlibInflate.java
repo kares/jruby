@@ -27,6 +27,8 @@
 
 package org.jruby.ext.zlib;
 
+import java.nio.charset.StandardCharsets;
+
 import com.jcraft.jzlib.JZlib;
 import org.jruby.*;
 import org.jruby.anno.JRubyClass;
@@ -252,7 +254,7 @@ public class JZlibInflate extends ZStream {
                         // MRI behavior: pass-through
                         input.append(flater.next_in,
                                 flater.next_in_index, flater.avail_in);
-                        flater.setInput("".getBytes());
+                        flater.setInput("".getBytes(StandardCharsets.UTF_8));
                     }
                 case com.jcraft.jzlib.JZlib.Z_OK:
                     resultLength = flater.next_out_index;

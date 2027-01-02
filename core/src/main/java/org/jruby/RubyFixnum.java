@@ -695,7 +695,7 @@ public abstract class RubyFixnum extends RubyInteger implements Constantizable, 
 
         if (value == 0) return newArray(context, asFixnum(context, 0));
 
-        RubyArray<?> res = Create.allocArray(context, (int) (Math.log(value) / Math.log(longBase)) + 1);
+        RubyArray<?> res = Create.allocArray(context, (int) (Math.log((double) value) / Math.log((double) longBase)) + 1);
         do {
             res.append(context, asFixnum(context, value % longBase));
             value /= longBase;
@@ -1115,7 +1115,7 @@ public abstract class RubyFixnum extends RubyInteger implements Constantizable, 
             double b = ((RubyFloat) other).value;
             if (b == 0.0 || a == 1) return runtime.newFloat(1.0);
             if (a == 0) return runtime.newFloat(b < 0 ? 1.0 / 0.0 : 0.0);
-            return RubyFloat.newFloat(runtime, Math.pow(a, b));
+            return RubyFloat.newFloat(runtime, Math.pow(a, (double) b));
         }
         return coerceBin(context, sites(context).op_exp, other);
     }

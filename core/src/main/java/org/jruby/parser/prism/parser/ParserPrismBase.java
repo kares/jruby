@@ -21,6 +21,7 @@ import org.jruby.util.io.SeekableByteChannelImpl;
 import org.ruby_lang.prism.Nodes.ProgramNode;
 import org.ruby_lang.prism.ParsingOptions;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -171,7 +172,7 @@ public abstract class ParserPrismBase extends Parser {
     // lineNumber (0-indexed)
     private byte[] generateMetadata(String fileName, int lineNumber, Encoding encoding, DynamicScope scope, ParserType type) {
         return ParsingOptions.serialize(
-                fileName.getBytes(),
+                fileName.getBytes(StandardCharsets.UTF_8),
                 lineNumber + 1,
                 encoding.getName(),
                 (runtime.getInstanceConfig().isFrozenStringLiteral() instanceof Boolean bool && bool),

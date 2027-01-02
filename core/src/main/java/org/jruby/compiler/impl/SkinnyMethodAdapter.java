@@ -26,6 +26,7 @@
 
 package org.jruby.compiler.impl;
 
+import java.nio.charset.Charset;
 import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.util.Map;
@@ -616,7 +617,7 @@ public final class SkinnyMethodAdapter extends MethodVisitor {
     }
 
     private PrintWriter outDebugWriter() {
-        return new PrintWriter(System.out);
+        return new PrintWriter(System.out, false, Charset.defaultCharset());
     }
 
     private void printByteCode(final String className) {
@@ -1029,7 +1030,7 @@ public final class SkinnyMethodAdapter extends MethodVisitor {
     @Override
     public void visitMaxs(int arg0, int arg1) {
         if (DEBUG) {
-            PrintWriter pw = new PrintWriter(System.out);
+            PrintWriter pw = new PrintWriter(System.out, false, Charset.defaultCharset());
             pw.write("*** Dumping ***\n");
             printer.print(pw);
             pw.flush();

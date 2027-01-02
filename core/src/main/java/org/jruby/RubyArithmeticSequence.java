@@ -26,6 +26,8 @@
 
 package org.jruby;
 
+import java.nio.charset.StandardCharsets;
+
 import org.jruby.anno.CRuby;
 import org.jruby.anno.JRubyClass;
 import org.jruby.anno.JRubyMethod;
@@ -338,7 +340,7 @@ public class RubyArithmeticSequence extends RubyObject {
         if (isRange) {
             str.append(')');
         }
-        str.append('.').append(method.getBytes());
+        str.append('.').append(method.getBytes(StandardCharsets.UTF_8));
         if (args != null) {
             int argc = args.length;
 

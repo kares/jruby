@@ -1,5 +1,6 @@
 package org.jruby.ir.interpreter;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 
 import org.jruby.EvalType;
@@ -56,7 +57,7 @@ public class Interpreter extends IRTranslator<IRubyObject, IRubyObject> {
         if (IRRuntimeHelpers.shouldPrintIR(context.runtime) && IRRuntimeHelpers.shouldPrintScope(irScope)) {
             ByteArrayOutputStream baos = IRDumper.printIR(irScope, false);
 
-            LOG.info("Printing simple IR for " + irScope.getId() + ":\n" + new String(baos.toByteArray()));
+            LOG.info("Printing simple IR for " + irScope.getId() + ":\n" + new String(baos.toByteArray(), StandardCharsets.UTF_8));
         }
 
         String name = ROOT;

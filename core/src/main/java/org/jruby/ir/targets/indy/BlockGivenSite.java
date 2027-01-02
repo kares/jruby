@@ -48,7 +48,7 @@ public class BlockGivenSite extends MutableCallSite {
     }
 
     public IRubyObject blockGivenFallback(String name, ThreadContext context, IRubyObject self, Block block) throws Throwable {
-        String methodName = name.split(":")[1];
+        String methodName = name.split(":", 2)[1];
 
         CacheEntry entry = self.getMetaClass().searchWithCache(methodName);
         MethodHandle target;

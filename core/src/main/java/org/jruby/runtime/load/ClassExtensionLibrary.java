@@ -95,7 +95,6 @@ public class ClassExtensionLibrary implements Library {
                 return new ClassExtensionLibrary(className + ".java", theClass);
             } catch (ClassNotFoundException cnfe) {
                 // file was found but class couldn't load; continue to next package segment
-                continue;
             } catch (UnsupportedClassVersionError ucve) {
                 if (runtime.isDebug()) ucve.printStackTrace();
                 throw runtime.newLoadError("JRuby ext built for wrong Java version in '" + className + "': " + ucve, className);
@@ -137,7 +136,7 @@ public class ClassExtensionLibrary implements Library {
     }
 
     private static CharSequence buildServiceName(final String jarName) {
-        String[] last = jarName.split("_");
+        String[] last = jarName.split("_", -1);
         StringBuilder serviceName = new StringBuilder(jarName.length() + 7);
         for (int i = 0, j = last.length; i < j; i++) {
             final String l = last[i];

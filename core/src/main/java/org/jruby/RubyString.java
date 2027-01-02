@@ -100,6 +100,7 @@ import org.jruby.util.TypeConverter;
 import org.jruby.util.io.EncodingUtils;
 import org.jruby.util.io.RubyInputStream;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Locale;
@@ -170,7 +171,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
     private static final byte[] SCRUB_REPL_UTF16LE = new byte[]{(byte)0xFD, (byte)0xFF};
     private static final byte[] SCRUB_REPL_UTF32BE = new byte[]{(byte)0x00, (byte)0x00, (byte)0xFF, (byte)0xFD};
     private static final byte[] SCRUB_REPL_UTF32LE = new byte[]{(byte)0xFD, (byte)0xFF, (byte)0x00, (byte)0x00};
-    private static final byte[] FORCE_ENCODING_BYTES = ".force_encoding(\"".getBytes();
+    private static final byte[] FORCE_ENCODING_BYTES = ".force_encoding(\"".getBytes(StandardCharsets.UTF_8);
 
     // This mimicks STR_BUF_MIN_SIZE (although MRI currently uses 16) but as we use ByteList we have paths
     // which use private DEFAULT_SIZE in ByteList (which happens to be 4).  MRI now has a lot of logic
@@ -647,7 +648,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
 
         if ( rubyInt == null ) {
             Encoding javaExtEncoding = runtime.getEncodingService().getJavaDefault();
-            return RubyString.newString(runtime, new ByteList(str.getBytes(), javaExtEncoding));
+            return RubyString.newString(runtime, new ByteList(str.getBytes(Charset.defaultCharset()), javaExtEncoding));
         }
         return RubyString.newString(runtime,  new ByteList(RubyEncoding.encode(str, rubyInt), internal));
     }
@@ -1469,7 +1470,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
 
     @JRubyMethod(name = "+@") // +'foo' returns modifiable string
     public final IRubyObject plus_at(ThreadContext context) {
-        return isFrozen() | isChilled() ? this.dup() : this;
+        return isFrozen() || isChilled() ? this.dup() : this;
     }
 
     @Deprecated(since = "10.0.0.0")
@@ -2170,7 +2171,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
             }
             s++;
         }
-        return downcaseSingle(bytes, s, end) | modified;
+        return downcaseSingle(bytes, s, end) || modified;
     }
 
     @CRuby(value = "rb_str_upcase", file = "string.c")
@@ -2395,7 +2396,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
         Encoding enc = value.getEncoding();
 
         if (!enc.isAsciiCompatible()) {
-            result.cat(".force_encoding(\"".getBytes());
+            result.cat(".force_encoding(\"".getBytes(StandardCharsets.UTF_8));
             result.cat(enc.getName());
             result.cat((byte)'"').cat((byte)')');
             enc = ASCII;
@@ -2586,7 +2587,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
         ss[0] = s;
     }
 
-    private static final byte[] hexdigit = "0123456789abcdef0123456789ABCDEF".getBytes();
+    private static final byte[] hexdigit = "0123456789abcdef0123456789ABCDEF".getBytes(StandardCharsets.UTF_8);
 
     private static long scanHex(byte[] bytes, int start, int len, int[] retlen) {
         int s = start;
@@ -2819,13 +2820,10 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
             }
 
             // FIXME: Can't use Encoding.isAscii because it does not treat int as unsigned 32-bit
-            if ((enc == resultEnc && enc.isPrint(c)) || (asciiCompat && (c < 128 && c > 0) && enc.isPrint(c))) {
-                continue;
-            } else {
+            if (!((enc == resultEnc && enc.isPrint(c)) || (asciiCompat && (c < 128 && c > 0) && enc.isPrint(c)))) {
                 if (p - n > prev) result.cat(bytes, prev, p - n - prev);
                 Sprintf.sprintf(context.runtime, result.getByteList() , StringSupport.escapedCharFormat(c, isUnicode), (c & 0xFFFFFFFFL));
                 prev = p;
-                continue;
             }
         }
 
@@ -7302,7 +7300,6 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
                         for (; clen > 1; clen--) {
                             ret = enc.length(pBytes, q, q + clen);
                             if (MBCLEN_NEEDMORE_P(ret)) break;
-                            if (MBCLEN_INVALID_P(ret)) continue;
                         }
                     }
                     if (repBytes != null) {
@@ -7415,7 +7412,6 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
                         for (; clen > mbminlen; clen-=mbminlen) {
                             ret = enc.length(pBytes, q, q + clen);
                             if (MBCLEN_NEEDMORE_P(ret)) break;
-                            if (MBCLEN_INVALID_P(ret)) continue;
                         }
                     }
                     if (repBytes != null) {

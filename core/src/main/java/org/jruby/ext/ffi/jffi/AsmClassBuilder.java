@@ -1,5 +1,6 @@
 package org.jruby.ext.ffi.jffi;
 
+import java.nio.charset.Charset;
 import java.io.PrintWriter;
 
 import org.jruby.RubyModule;
@@ -85,7 +86,7 @@ final class AsmClassBuilder {
         try {
             byte[] bytes = classWriter.toByteArray();
             if (DEBUG) {
-                ClassVisitor trace = newTraceClassVisitor(new PrintWriter(System.err));
+                ClassVisitor trace = newTraceClassVisitor(new PrintWriter(System.err, false, Charset.defaultCharset()));
                 new ClassReader(bytes).accept(trace, 0);
             }
 

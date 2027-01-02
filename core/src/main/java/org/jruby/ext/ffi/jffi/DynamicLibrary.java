@@ -115,7 +115,7 @@ public class DynamicLibrary extends RubyObject {
 
         // not in cache, extract the file
         String basename = new File(name).getName();
-        String[] names = basename.split("\\.");
+        String[] names = basename.split("\\.", -1);
 
         Path tempfile = Files.createTempFile(JRubyClassLoader.getTempDir().toPath(), names[0], "." + names[names.length - 1]);
         Files.copy(resourceAsStream, tempfile, StandardCopyOption.REPLACE_EXISTING);

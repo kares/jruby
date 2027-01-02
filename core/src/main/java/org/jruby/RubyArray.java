@@ -1099,8 +1099,8 @@ public abstract class RubyArray<T extends IRubyObject> extends RubyObject implem
         DefaultComparator(ThreadContext context, final boolean honorOverride) {
             this.context = context;
             if ( honorOverride && context != null ) {
-                this.fixnumBypass = !honorOverride || Builtins.checkIntegerCmp(context);
-                this.stringBypass = !honorOverride || Builtins.checkStringCmp(context);
+                this.fixnumBypass = Builtins.checkIntegerCmp(context);
+                this.stringBypass = Builtins.checkStringCmp(context);
             }
             else { // no-opt
                 this.fixnumBypass = false;

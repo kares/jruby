@@ -1,5 +1,6 @@
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
 import java.io.*;
 import java.net.JarURLConnection;
 import java.net.MalformedURLException;
@@ -358,7 +359,7 @@ public class URLResource implements FileResource, DummyResourceStat.FileResource
         BufferedReader reader = null;
         try {
             List<String> files = new ArrayList<>();
-            reader = new BufferedReader(new InputStreamReader(is));
+            reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
             String line = reader.readLine();
             while (line != null) {
                 files.add(line);

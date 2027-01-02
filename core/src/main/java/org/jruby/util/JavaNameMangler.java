@@ -107,7 +107,7 @@ public class JavaNameMangler {
             classPath = classPath.substring(parentLength);
         }
 
-        String[] pathElements = PATH_SPLIT.split(classPath);
+        String[] pathElements = PATH_SPLIT.split(classPath, -1);
         StringBuilder newPath = new StringBuilder(classPath.length() + 16).append(prefix);
 
         for (String element : pathElements) {

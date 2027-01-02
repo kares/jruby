@@ -52,6 +52,7 @@ import org.jruby.util.IOOutputStream;
 import org.jruby.util.TypeConverter;
 import org.jruby.util.io.EncodingUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 
 import static org.jruby.api.Access.fileClass;
@@ -289,7 +290,7 @@ public class JZlibRubyGzipWriter extends RubyGzipFile {
         
         if (str.indexOf('\0') >= 0) {
             String trim = str.substring(0, str.indexOf('\0'));
-            obj.setValue(new ByteList(trim.getBytes()));
+            obj.setValue(new ByteList(trim.getBytes(StandardCharsets.UTF_8)));
         }
 
         return obj;

@@ -49,6 +49,7 @@ import javax.lang.model.element.NestingKind;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.util.ElementFilter;
+import java.nio.charset.StandardCharsets;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileWriter;
@@ -94,7 +95,7 @@ public class IndyBinder extends AbstractProcessor {
         }
 
         try {
-            FileWriter fw = new FileWriter("target/generated-sources/annotated_classes.txt");
+            FileWriter fw = new FileWriter("target/generated-sources/annotated_classes.txt", StandardCharsets.UTF_8);
             for (CharSequence name : classNames) {
                 fw.write(name.toString());
                 fw.write('\n');

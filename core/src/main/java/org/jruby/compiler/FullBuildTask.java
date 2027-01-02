@@ -8,6 +8,7 @@ import org.jruby.ir.runtime.IRRuntimeHelpers;
 import org.jruby.util.log.Logger;
 import org.jruby.util.log.LoggerFactory;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 
 /**
@@ -38,7 +39,7 @@ class FullBuildTask implements Runnable {
 
             if (IRRuntimeHelpers.shouldPrintIR(jitCompiler.runtime) && IRRuntimeHelpers.shouldPrintScope(scope)) {
                 ByteArrayOutputStream baos = IRDumper.printIR(scope, true, true);
-                LOG.info("Printing full IR for " + scope.getId() + ":\n" + new String(baos.toByteArray()));
+                LOG.info("Printing full IR for " + scope.getId() + ":\n" + new String(baos.toByteArray(), StandardCharsets.UTF_8));
             }
 
             if (jitCompiler.config.isJitLogging()) JITCompiler.log(context, method, method.getName(), "done building");

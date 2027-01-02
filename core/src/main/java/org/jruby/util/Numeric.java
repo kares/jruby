@@ -46,6 +46,7 @@ import org.jruby.runtime.ThreadContext;
 import org.jruby.runtime.builtin.IRubyObject;
 import org.jruby.runtime.callsite.CachingCallSite;
 
+import java.nio.charset.StandardCharsets;
 import java.math.BigInteger;
 
 import static org.jruby.api.Convert.*;
@@ -588,7 +589,7 @@ public class Numeric {
     }
 
     public static long i_ilog2(ThreadContext context, RubyInteger x) {
-        long q = (toInt(context, x.size(context)) - 8) * 8 + 1;
+        long q = (toInt(context, x.size(context)) - 8) * 8L + 1;
 
         if (q > 0) {
             x = x.op_rshift(context, q);
@@ -606,7 +607,7 @@ public class Numeric {
     }
 
     public static double ldexp(double f, long e) {
-        return f * Math.pow(2.0, e);
+        return f * Math.pow(2.0, (double) e);
     }
 
     public static double frexp(double mantissa, long[]e) {
@@ -753,10 +754,10 @@ public class Numeric {
             String PATTERN0 = "\\A" + WS + "(" + NUMBER + ")@(" + NUMBER + ")" + WS;
             String PATTERN1 = "\\A" + WS + "([-+])?(" + NUMBER + ")?[iIjJ]" + WS;
             String PATTERN2 = "\\A" + WS + "(" + NUMBER + ")(([-+])(" + NUMBERNOS + ")?[iIjJ])?" + WS;
-            comp_pat0 = new Regex(PATTERN0.getBytes(), 0, PATTERN0.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
-            comp_pat1 = new Regex(PATTERN1.getBytes(), 0, PATTERN1.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
-            comp_pat2 = new Regex(PATTERN2.getBytes(), 0, PATTERN2.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
-            underscores_pat = new Regex("_+".getBytes(), 0, 2, 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
+            comp_pat0 = new Regex(PATTERN0.getBytes(StandardCharsets.UTF_8), 0, PATTERN0.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
+            comp_pat1 = new Regex(PATTERN1.getBytes(StandardCharsets.UTF_8), 0, PATTERN1.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
+            comp_pat2 = new Regex(PATTERN2.getBytes(StandardCharsets.UTF_8), 0, PATTERN2.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
+            underscores_pat = new Regex("_+".getBytes(StandardCharsets.UTF_8), 0, 2, 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
         }
     }
 
@@ -768,8 +769,8 @@ public class Numeric {
             String NUMERATOR = "(?:" + DIGITS + "?\\.)?" + DIGITS + "(?:[eE][-+]?" + DIGITS + ")?";
             String DENOMINATOR = "(?:" + DIGITS + "?\\.)?" + DIGITS + "(?:[eE][-+]?" + DIGITS + ")?";
             String PATTERN = "\\A" + WS + "([-+])?(" + NUMERATOR + ")(?:\\/(" + DENOMINATOR + "))?" + WS;
-            rat_pat = new Regex(PATTERN.getBytes(), 0, PATTERN.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
-            an_e_pat = new Regex("[Ee]".getBytes(), 0, 4, 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
+            rat_pat = new Regex(PATTERN.getBytes(StandardCharsets.UTF_8), 0, PATTERN.length(), 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
+            an_e_pat = new Regex("[Ee]".getBytes(StandardCharsets.UTF_8), 0, 4, 0, ASCIIEncoding.INSTANCE, WarnCallback.NONE);
         }
     }
 

@@ -203,7 +203,7 @@ public class Ifaddr extends RubyObject {
             return address.toString().substring(1);
         }
         if ((address instanceof Inet6Address)) {
-            return address.toString().substring(1).split("%")[0];
+            return address.toString().substring(1).split("%", 2)[0];
         }
         return "";
     }

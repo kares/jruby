@@ -260,7 +260,8 @@ public class OutputStrings {
 
         int counter = 0;
 
-        for (String word : str.split("\\s+")) {
+        for (String word : str.split("\\s+", -1)) {
+            if (word.isEmpty()) continue;
             if (counter > 0 && counter + 1 + word.length() > index) {
                 sb.append('\n').append(generateSpaces(spaces));
                 counter = 0;

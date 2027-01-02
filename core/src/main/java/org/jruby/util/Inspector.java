@@ -1,5 +1,7 @@
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
+
 import org.jcodings.specific.USASCIIEncoding;
 import org.jruby.Ruby;
 import org.jruby.RubyModule;
@@ -28,9 +30,9 @@ public class Inspector {
     public static final byte[] END_BRACKET = { ']' };
     public static final byte[] END_BRACKET_GT = { ']', '>' };
     public static final byte[] SPACE_HASHROCKET_SPACE = {' ', '=', '>', ' '};
-    public static final byte[] SPACE_DOT_DOT_DOT_GT = " ...>".getBytes();
-    public static final byte[] EQUALS = "=".getBytes();
-    public static final byte[] SIZE_EQUALS = "size=".getBytes();
+    public static final byte[] SPACE_DOT_DOT_DOT_GT = " ...>".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] EQUALS = "=".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] SIZE_EQUALS = "size=".getBytes(StandardCharsets.UTF_8);
 
     // e.g.: #<Object:0x5a1c0542
     public static RubyString inspectPrefix(final ThreadContext context, final RubyModule type, final int hash) {

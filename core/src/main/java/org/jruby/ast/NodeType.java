@@ -30,6 +30,8 @@
 
 package org.jruby.ast;
 
+import java.util.Locale;
+
 public enum NodeType {
     ALIASNODE, ANDNODE, ARGSCATNODE, ARGSNODE, ARGUMENTNODE, ARRAYNODE, ASSIGNABLENODE,
     BACKREFNODE, BEGINNODE, BIGNUMNODE, BINARYOPERATORNODE, BLOCKARGNODE, BLOCKNODE,
@@ -105,7 +107,7 @@ public enum NodeType {
         }
     }
 
-    private final String simpleName = name().substring(0, name().length() - 4).toLowerCase();
+    private final String simpleName = name().substring(0, name().length() - 4).toLowerCase(Locale.ROOT);
 
     public String simpleName() {
         return simpleName;

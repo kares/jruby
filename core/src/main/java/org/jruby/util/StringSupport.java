@@ -64,8 +64,10 @@ import org.jruby.util.io.EncodingUtils;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -220,8 +222,8 @@ public final class StringSupport {
 
         String search = str;
         if (ignoreCase) {
-            search = str.toLowerCase();
-            sub = sub.toLowerCase();
+            search = str.toLowerCase(Locale.ROOT);
+            sub = sub.toLowerCase(Locale.ROOT);
         }
         int start = 0;
         int end = search.indexOf(sub, start);
@@ -517,7 +519,7 @@ public final class StringSupport {
 
     public static long strLengthWithCodeRange(Encoding enc, byte[]bytes, int p, int end) {
         if (enc.isFixedWidth()) {
-            return (end - p + enc.minLength() - 1) / enc.minLength();
+            return ((long) end - p + enc.minLength() - 1) / enc.minLength();
         } else if (enc.isAsciiCompatible()) {
             return strLengthWithCodeRangeAsciiCompatible(enc, bytes, p, end);
         } else {
@@ -2985,6 +2987,6 @@ public final class StringSupport {
             if (charset != null) return new String(bytes.unsafeBytes(), bytes.begin(), bytes.realSize(), charset);
         } catch (UnsupportedCharsetException e) {}
 
-        return new String(bytes.unsafeBytes(), bytes.begin(), bytes.realSize());
+        return new String(bytes.unsafeBytes(), bytes.begin(), bytes.realSize(), StandardCharsets.UTF_8);
     }
 }

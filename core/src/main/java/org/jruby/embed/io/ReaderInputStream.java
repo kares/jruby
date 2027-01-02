@@ -495,11 +495,11 @@ public class ReaderInputStream extends InputStream {
             }
             long skipped;
             if ((totalBytes - position) < n) {
-                skipped = totalBytes - position;
+                skipped = (long) totalBytes - position;
                 position = totalBytes;
             } else {
                 skipped = n;
-                position += n;
+                position += (int) n;
             }
             return skipped;
         }

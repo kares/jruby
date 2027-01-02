@@ -5,6 +5,8 @@
  */
 package org.jruby.ir.operands;
 
+import java.util.Locale;
+
 public enum OperandType {
 
     ARRAY("ary", (byte) 'A'),
@@ -63,7 +65,7 @@ public enum OperandType {
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        return name().toLowerCase(Locale.ROOT);
     };
 
     public String shortName() {

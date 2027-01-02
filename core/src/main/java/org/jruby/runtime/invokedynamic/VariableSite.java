@@ -81,7 +81,7 @@ public class VariableSite extends MutableCallSite {
             false);
 
     public static CallSite ivar(MethodHandles.Lookup lookup, String name, MethodType type) throws Throwable {
-        String[] names = name.split(":");
+        String[] names = name.split(":", -1);
         String operation = names[0];
         String varName = names[1];
         boolean rawValue = names.length > 2;

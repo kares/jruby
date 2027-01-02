@@ -1,5 +1,7 @@
 package org.jruby.parser.prism.parser;
 
+import java.nio.charset.StandardCharsets;
+
 import org.jcodings.Encoding;
 import org.jruby.Ruby;
 import org.ruby_lang.prism.Loader;
@@ -35,7 +37,7 @@ public class LoaderPrism extends Loader {
 
     private void resolveEncoding() {
         if (encoding == null) {
-            encoding = runtime.getEncodingService().findEncodingOrAliasEntry(encodingName.getBytes()).getEncoding();
+            encoding = runtime.getEncodingService().findEncodingOrAliasEntry(encodingName.getBytes(StandardCharsets.UTF_8)).getEncoding();
         }
     }
 

@@ -51,7 +51,7 @@ public class FrameNameSite extends MutableCallSite {
     }
 
     public IRubyObject frameNameFallback(String name, ThreadContext context, IRubyObject self, String frameName) throws Throwable {
-        String methodName = name.split(":")[1];
+        String methodName = name.split(":", 2)[1];
 
         CacheEntry entry = self.getMetaClass().searchWithCache(methodName);
         MethodHandle target;

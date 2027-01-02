@@ -1,5 +1,6 @@
 package org.jruby.runtime.backtrace;
 
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 import java.io.FileDescriptor;
 import java.io.PrintStream;
@@ -658,7 +659,7 @@ public class TraceType {
             shownCauses.add(cause);
         }
 
-        return baos.toString();
+        return baos.toString(StandardCharsets.UTF_8);
     }
 
     private static void printBacktraceJRubyToStream(RubyException exception, PrintStream errorStream, boolean console) {

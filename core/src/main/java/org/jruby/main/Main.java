@@ -65,6 +65,7 @@ import java.io.PrintStream;
 import java.lang.management.ManagementFactory;
 import java.lang.management.RuntimeMXBean;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -385,7 +386,7 @@ public class Main {
 
         for (String param : runtime.getInputArguments()) {
             if (param.startsWith(prefix)) {
-                return param.substring(prefix.length()).toUpperCase();
+                return param.substring(prefix.length()).toUpperCase(Locale.ROOT);
             }
         }
 

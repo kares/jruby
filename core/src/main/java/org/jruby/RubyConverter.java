@@ -55,6 +55,7 @@ import org.jruby.util.ByteList;
 import org.jruby.util.TypeConverter;
 import org.jruby.util.io.EncodingUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -107,20 +108,20 @@ public class RubyConverter extends RubyObject {
         NONASCII_TO_ASCII.put(UTF32BEEncoding.INSTANCE, UTF8Encoding.INSTANCE);
         NONASCII_TO_ASCII.put(UTF32LEEncoding.INSTANCE, UTF8Encoding.INSTANCE);
         NONASCII_TO_ASCII.put(
-                EncodingDB.getEncodings().get("CP50220".getBytes()).getEncoding(),
-                EncodingDB.getEncodings().get("CP51932".getBytes()).getEncoding());
+                EncodingDB.getEncodings().get("CP50220".getBytes(StandardCharsets.UTF_8)).getEncoding(),
+                EncodingDB.getEncodings().get("CP51932".getBytes(StandardCharsets.UTF_8)).getEncoding());
         NONASCII_TO_ASCII.put(
-                EncodingDB.getEncodings().get("CP50221".getBytes()).getEncoding(),
-                EncodingDB.getEncodings().get("CP51932".getBytes()).getEncoding());
-        NONASCII_TO_ASCII.put(EncodingDB.getEncodings().get("IBM037".getBytes()).getEncoding(), ISO8859_1Encoding.INSTANCE);
-        NONASCII_TO_ASCII.put(EncodingDB.getEncodings().get("UTF-16".getBytes()).getEncoding(), UTF8Encoding.INSTANCE);
-        NONASCII_TO_ASCII.put(EncodingDB.getEncodings().get("UTF-32".getBytes()).getEncoding(), UTF8Encoding.INSTANCE);
+                EncodingDB.getEncodings().get("CP50221".getBytes(StandardCharsets.UTF_8)).getEncoding(),
+                EncodingDB.getEncodings().get("CP51932".getBytes(StandardCharsets.UTF_8)).getEncoding());
+        NONASCII_TO_ASCII.put(EncodingDB.getEncodings().get("IBM037".getBytes(StandardCharsets.UTF_8)).getEncoding(), ISO8859_1Encoding.INSTANCE);
+        NONASCII_TO_ASCII.put(EncodingDB.getEncodings().get("UTF-16".getBytes(StandardCharsets.UTF_8)).getEncoding(), UTF8Encoding.INSTANCE);
+        NONASCII_TO_ASCII.put(EncodingDB.getEncodings().get("UTF-32".getBytes(StandardCharsets.UTF_8)).getEncoding(), UTF8Encoding.INSTANCE);
         NONASCII_TO_ASCII.put(
-                EncodingDB.getEncodings().get("ISO-2022-JP".getBytes()).getEncoding(),
-                EncodingDB.getEncodings().get("stateless-ISO-2022-JP".getBytes()).getEncoding());
+                EncodingDB.getEncodings().get("ISO-2022-JP".getBytes(StandardCharsets.UTF_8)).getEncoding(),
+                EncodingDB.getEncodings().get("stateless-ISO-2022-JP".getBytes(StandardCharsets.UTF_8)).getEncoding());
         NONASCII_TO_ASCII.put(
-                EncodingDB.getEncodings().get("ISO-2022-JP-KDDI".getBytes()).getEncoding(),
-                EncodingDB.getEncodings().get("stateless-ISO-2022-JP-KDDI".getBytes()).getEncoding());
+                EncodingDB.getEncodings().get("ISO-2022-JP-KDDI".getBytes(StandardCharsets.UTF_8)).getEncoding(),
+                EncodingDB.getEncodings().get("stateless-ISO-2022-JP-KDDI".getBytes(StandardCharsets.UTF_8)).getEncoding());
     }
 
     public static RubyClass createConverterClass(ThreadContext context, RubyClass Object, RubyClass Encoding) {
@@ -308,7 +309,7 @@ public class RubyConverter extends RubyObject {
             if (outBytes.getRealSize() < outputByteoffset) throw argumentError(context, "output offset too big");
             if (outputBytesize < 0) throw argumentError(context, "negative bytesize");
 
-            long outputByteEnd = outputByteoffset + outputBytesize;
+            long outputByteEnd = (long) outputByteoffset + outputBytesize;
 
             // overflow check
             if (outputByteEnd > Integer.MAX_VALUE) throw argumentError(context, "output offset + bytesize too big");

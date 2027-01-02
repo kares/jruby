@@ -74,6 +74,7 @@ import org.jruby.util.collections.WeakValuedMap;
 import org.jruby.util.io.EncodingUtils;
 import org.jruby.util.io.RubyOutputStream;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 
 import static org.jruby.anno.FrameField.BACKREF;
@@ -589,7 +590,7 @@ public class RubyRegexp extends RubyObject implements ReOptions, EncodingCapable
         if (fixedEnc[0] != null) {
             if (regexpEnc != null && regexpEnc != fixedEnc[0]) {
                 throw context.runtime.newRegexpError("encoding mismatch in dynamic regexp: " +
-                        new String(regexpEnc.getName()) + " and " + new String(fixedEnc[0].getName())
+                        new String(regexpEnc.getName(), StandardCharsets.UTF_8) + " and " + new String(fixedEnc[0].getName(), StandardCharsets.UTF_8)
                 );
             }
             regexpEnc = fixedEnc[0];
@@ -1477,7 +1478,7 @@ public class RubyRegexp extends RubyObject implements ReOptions, EncodingCapable
         int j = 0;
         for (Iterator<NameEntry> i = pattern.namedBackrefIterator(); i.hasNext();) {
             NameEntry e = i.next();
-            names[j++] = new String(e.name, e.nameP, e.nameEnd - e.nameP).intern();
+            names[j++] = new String(e.name, e.nameP, e.nameEnd - e.nameP, StandardCharsets.UTF_8).intern();
         }
 
         return names;

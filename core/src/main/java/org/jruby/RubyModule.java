@@ -46,6 +46,7 @@ import java.lang.invoke.VarHandle;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -4147,7 +4148,7 @@ public class RubyModule extends RubyObject {
 
     private void setVisibility(ThreadContext context, IRubyObject[] args, Visibility visibility) {
         if (args.length == 0) {
-            scopeVisibilityCheck(context, visibility.name().toLowerCase());
+            scopeVisibilityCheck(context, visibility.name().toLowerCase(Locale.ROOT));
             // Note: we change current frames visibility here because the methods which call
             // this method are all "fast" (e.g. they do not created their own frame).
             context.setCurrentVisibility(visibility);

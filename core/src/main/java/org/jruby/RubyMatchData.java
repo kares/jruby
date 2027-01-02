@@ -58,6 +58,7 @@ import org.jruby.util.ByteListHolder;
 import org.jruby.util.RegexpOptions;
 import org.jruby.util.StringSupport;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.stream.Stream;
@@ -350,7 +351,7 @@ public class RubyMatchData extends RubyObject {
 
     public int getNameToBackrefNumber(ThreadContext context, String name) {
         try {
-            byte[] bytes = name.getBytes();
+            byte[] bytes = name.getBytes(StandardCharsets.UTF_8);
             return getPattern(context).nameToBackrefNumber(bytes, 0, bytes.length, regs);
         } catch (JOniException je) {
             throw indexError(context, je.getMessage());

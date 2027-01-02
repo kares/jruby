@@ -67,6 +67,7 @@ import org.jruby.util.TypeConverter;
 import org.jruby.util.io.RubyInputStream;
 import org.jruby.util.io.RubyOutputStream;
 
+import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
@@ -1276,7 +1277,7 @@ public class RubyHashLinkedBuckets extends RubyHash {
         RubyString desc = (RubyString) key.inspect(context);
         if (desc.size() > 65) {
             desc = (RubyString) desc.substrEnc(context, 0, 62);
-            desc.cat("...".getBytes());
+            desc.cat("...".getBytes(StandardCharsets.UTF_8));
         }
         throw context.runtime.newKeyError("key not found: " + desc, this, key);
     }

@@ -44,6 +44,7 @@ import org.jruby.util.KeyValuePair;
 import org.jruby.util.RegexpOptions;
 import org.jruby.util.cli.Options;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -1661,7 +1662,7 @@ public abstract class IRBuilder<U, V, W, X, Y, Z> {
     }
 
     private ByteList createPrefixForLambda(U var) {
-        ByteList prefix = new ByteList("->(".getBytes());
+        ByteList prefix = new ByteList("->(".getBytes(StandardCharsets.UTF_8));
         createPrefixFromArgs(prefix, var);
         prefix.append(')');
 
@@ -1672,9 +1673,9 @@ public abstract class IRBuilder<U, V, W, X, Y, Z> {
         ByteList prefix = new ByteList();
         if (methodName != null) {
             prefix.append(methodName.getBytes());
-            prefix.append(" ".getBytes());
+            prefix.append(" ".getBytes(StandardCharsets.UTF_8));
         }
-        prefix.append("&|".getBytes());
+        prefix.append("&|".getBytes(StandardCharsets.UTF_8));
         createPrefixFromArgs(prefix, var);
         prefix.append('|');
 

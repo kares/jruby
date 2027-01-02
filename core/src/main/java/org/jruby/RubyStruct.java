@@ -33,6 +33,7 @@
 
 package org.jruby;
 
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -174,7 +175,7 @@ public class RubyStruct extends RubyObject {
             IRubyObject hash = context.safeRecurse(
                     (ctx, runtime1, obj, recur) -> recur ? asFixnum(ctx, 0) : invokedynamic(ctx, obj, HASH),
                     context.runtime, values[i], "hash", true);
-            h ^= toLong(context, hash);
+            h ^= (int) toLong(context, hash);
         }
 
         return asFixnum(context, h);
@@ -684,8 +685,6 @@ public class RubyStruct extends RubyObject {
             return context.fals;
         }
 
-        if (other == this) return context.tru;
-
         return RecursiveComparator.compare(context, sites(context).op_equal, this, other, true);
     }
 
@@ -731,7 +730,7 @@ public class RubyStruct extends RubyObject {
         final char first = cname.charAt(0);
 
         if (recur || first != '#') {
-            buffer.cat(cname.getBytes());
+            buffer.cat(cname.getBytes(StandardCharsets.UTF_8));
         }
         if (recur) {
             return buffer.cat(STRUCT_END);

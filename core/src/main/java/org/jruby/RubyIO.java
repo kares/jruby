@@ -49,6 +49,7 @@ import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.SeekableByteChannel;
 import java.nio.channels.SelectionKey;
 import java.nio.channels.WritableByteChannel;
+import java.util.Locale;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -2854,10 +2855,6 @@ public class RubyIO extends RubyObject implements IOEncodable, Closeable, Flusha
             } else {
                 close_on_exec_set(context, context.fals);
             }
-        } else if (realCmd == Fcntl.F_GETFL.intValue()) {
-            return asFixnum(context,
-                    (fptr.isBlocking() ? 0 : OpenFlags.O_NONBLOCK.intValue()) |
-                            (close_on_exec_p(context).isTrue() ? FD_CLOEXEC : 0));
         } else {
             throw runtime.newNotImplementedError("JRuby only supports F_SETFL and F_GETFL with NONBLOCK for fcntl/ioctl");
         }
@@ -3896,8 +3893,6 @@ public class RubyIO extends RubyObject implements IOEncodable, Closeable, Flusha
                     if (!StringSupport.MBCLEN_CHARFOUND_P(r)) throw argumentError(context, "invalid byte sequence in " + enc);
                     c = enc.mbcToCode(cbuf, 0, p);
                     block.yield(context, asFixnum(context, c));
-                } else {
-                    continue;
                 }
             }
         } finally {
@@ -4341,7 +4336,7 @@ public class RubyIO extends RubyObject implements IOEncodable, Closeable, Flusha
         return switch (adviceStr) {
             default -> throw context.runtime.newNotImplementedError(rbInspect(context, advice).toString());
             case "normal", "sequential", "random", "willneed", "dontneed", "noreuse" ->
-                    PosixFadvise.valueOf("POSIX_FADV_" + adviceStr.toUpperCase());
+                    PosixFadvise.valueOf("POSIX_FADV_" + adviceStr.toUpperCase(Locale.ROOT));
         };
     }
 

@@ -312,7 +312,7 @@ public class StringTerm extends StrTerm {
                     }
                 }
             } else if (!lexer.isASCII()) {
-nonascii:       hasNonAscii = true; // Label for comparison with MRI only
+                /* nonascii: */ hasNonAscii = true; // Label for comparison with MRI only
 
                 if (buffer.getEncoding() != encoding) {
                     mixedEscape(lexer, buffer.getEncoding(), encoding);

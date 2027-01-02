@@ -178,14 +178,6 @@ public class ThreadFiber extends RubyObject implements ExecutionContext {
         // MRI: a fiber suspended anywhere but Fiber.yield was last left by a transfer
         if (data.started && !data.yielding) throw runtime.newFiberError("attempt to resume a transferring fiber");
         
-        if (data == currentFiberData) {
-            switch (values.length) {
-                case 0: return context.nil;
-                case 1: return values[0];
-                default: return RubyArray.newArrayMayCopy(runtime, values);
-            }
-        }
-        
         FiberRequest val = passingRequest(runtime, data, values);
         
         if (data.parent != context.getFiberCurrentThread()) fiberCalledAcrossThreads(runtime);

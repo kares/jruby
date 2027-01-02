@@ -1,5 +1,7 @@
 package org.jruby.ir;
 
+import java.nio.charset.StandardCharsets;
+
 import org.jruby.ir.transformations.inlining.CloneInfo;
 import org.jruby.ir.transformations.inlining.SimpleCloneInfo;
 import org.jruby.parser.StaticScope;
@@ -45,7 +47,7 @@ public class IRFor extends IRClosure {
             int id = lexicalParent.getNextClosureId();
             ByteList fullName = lexicalParent.getName().getBytes().dup();
             fullName.append(FOR_LOOP_CLONE);
-            fullName.append(Integer.toString(id).getBytes());
+            fullName.append(Integer.toString(id).getBytes(StandardCharsets.UTF_8));
             clonedClosure = new IRFor(this, lexicalParent, id, fullName);
         }
 

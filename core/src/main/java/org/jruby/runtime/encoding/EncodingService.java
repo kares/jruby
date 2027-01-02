@@ -20,6 +20,7 @@ import org.jruby.util.ByteList;
 
 import java.io.Console;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
 import java.util.Arrays;
@@ -64,10 +65,10 @@ public final class EncodingService {
         this.runtime = runtime;
         encodings = EncodingDB.getEncodings();
         aliases = EncodingDB.getAliases();
-        ascii8bit = encodings.get("ASCII-8BIT".getBytes()).getEncoding();
+        ascii8bit = encodings.get("ASCII-8BIT".getBytes(StandardCharsets.UTF_8)).getEncoding();
 
         String javaDefaultCharset = Charset.defaultCharset().name();
-        Entry javaDefaultEntry = findEncodingOrAliasEntry(javaDefaultCharset.getBytes());
+        Entry javaDefaultEntry = findEncodingOrAliasEntry(javaDefaultCharset.getBytes(StandardCharsets.UTF_8));
         javaDefault = javaDefaultEntry == null ? ascii8bit : javaDefaultEntry.getEncoding();
 
         encodingList = new IRubyObject[encodings.size()];
@@ -205,7 +206,7 @@ public final class EncodingService {
 
         ByteList encName = defaultCharsetName;
         if (encName == null) {
-            encName = new ByteList(Charset.defaultCharset().name().getBytes(), false);
+            encName = new ByteList(Charset.defaultCharset().name().getBytes(StandardCharsets.UTF_8), false);
             defaultCharsetName = encName;
         }
 

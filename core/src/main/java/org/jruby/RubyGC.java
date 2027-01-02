@@ -191,7 +191,7 @@ public class RubyGC {
     public static int getCollectionCount() {
         int count = 0;
         for (GarbageCollectorMXBean bean : ManagementFactory.getGarbageCollectorMXBeans()) {
-            count += bean.getCollectionCount();
+            count += (int) bean.getCollectionCount();
         }
         return count;
     }

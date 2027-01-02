@@ -1381,7 +1381,7 @@ public class RubySet extends RubyObject implements Set {
     public boolean removeAll(Collection coll) {
         boolean removed = false;
         for ( Object elem : coll ) {
-            removed = remove(elem) | removed;
+            removed = remove(elem) || removed;
         }
         return removed;
     }

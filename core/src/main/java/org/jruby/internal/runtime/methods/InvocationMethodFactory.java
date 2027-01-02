@@ -54,6 +54,7 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.util.CheckClassAdapter;
 
+import java.nio.charset.Charset;
 import java.io.PrintWriter;
 import java.lang.reflect.Modifier;
 import java.net.URL;
@@ -674,7 +675,7 @@ public class InvocationMethodFactory extends MethodFactory implements Opcodes {
         cw.visitEnd();
 
         final byte[] code = cw.toByteArray();
-        if (DEBUG) CheckClassAdapter.verify(new ClassReader(code), classLoader, false, new PrintWriter(System.err));
+        if (DEBUG) CheckClassAdapter.verify(new ClassReader(code), classLoader, false, new PrintWriter(System.err, false, Charset.defaultCharset()));
         return classLoader.defineClass(name, code);
     }
 
@@ -826,9 +827,7 @@ public class InvocationMethodFactory extends MethodFactory implements Opcodes {
                 }
 
                 //call post method stuff (exception raised)
-                if (!callConfig.isNoop()) {
-                    invokeCallConfigPost(method, superClass, callConfig);
-                }
+                invokeCallConfigPost(method, superClass, callConfig);
 
                 // rethrow exception
                 method.athrow(); // rethrow it

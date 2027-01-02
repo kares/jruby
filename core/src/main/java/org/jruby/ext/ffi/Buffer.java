@@ -65,7 +65,7 @@ public final class Buffer extends AbstractMemory {
 
     private IRubyObject init(ThreadContext context, IRubyObject rbTypeSize, int count, int flags, Block block) {
         this.typeSize = calculateTypeSize(context, rbTypeSize);
-        this.size = this.typeSize * count;
+        this.size = (long) this.typeSize * count;
         this.inout = flags;
         setMemoryIO(allocateMemoryIO(context.runtime, (int) this.size));
 

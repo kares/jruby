@@ -73,7 +73,7 @@ public class GlobalSite extends MutableCallSite {
     public int line() { return line; }
 
     public static CallSite globalBootstrap(MethodHandles.Lookup lookup, String name, MethodType type, String file, int line) throws Throwable {
-        String[] names = name.split(":");
+        String[] names = name.split(":", 2);
         String operation = names[0];
         String varName = JavaNameMangler.demangleMethodName(names[1]);
         GlobalSite site = new GlobalSite(type, varName, file, line);

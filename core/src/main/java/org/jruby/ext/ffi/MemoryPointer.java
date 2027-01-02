@@ -45,7 +45,7 @@ public class MemoryPointer extends Pointer {
 
     private final IRubyObject init(ThreadContext context, IRubyObject rbTypeSize, int count, int align, boolean clear, Block block) {
         typeSize = calculateTypeSize(context, rbTypeSize);
-        size = typeSize * count;
+        size = (long) typeSize * count;
         if (size < 0) throw argumentError(context, String.format("Negative size (%d objects of %d size)", count, typeSize));
 
         setMemoryIO(Factory.getInstance().allocateDirectMemory(context.runtime,

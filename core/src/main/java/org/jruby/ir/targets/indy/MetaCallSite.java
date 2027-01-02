@@ -111,7 +111,7 @@ public class MetaCallSite extends MutableCallSite {
 
         binder = binder.collect(rubyKwargsStart, rubyKwargsCount, IRubyObject.class, hashBuilder);
 
-        CallSite specificSite = switch (name.split(":")[0]) {
+        CallSite specificSite = switch (name.split(":", 2)[0]) {
             case "callFunctional", "callVariable" -> SelfInvokeSite.bootstrap(lookup, name, binder.type(), closureInt, flags, file, line);
             case "callNormal" -> NormalInvokeSite.bootstrap(lookup, name, binder.type(), closureInt, flags, file, line);
             default -> throw new RuntimeException("invalid meta call type: " + name);

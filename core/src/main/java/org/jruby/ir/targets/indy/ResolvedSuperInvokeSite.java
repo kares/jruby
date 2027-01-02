@@ -26,7 +26,7 @@ public abstract class ResolvedSuperInvokeSite extends SelfInvokeSite {
     }
 
     public static CallSite bootstrap(MethodHandles.Lookup lookup, String name, MethodType type, String splatmapString, int flags, String file, int line) {
-        String[] targetAndMethod = name.split(":");
+        String[] targetAndMethod = name.split(":", -1);
         String superName = JavaNameMangler.demangleMethodName(targetAndMethod[1]);
 
         InvokeSite site;

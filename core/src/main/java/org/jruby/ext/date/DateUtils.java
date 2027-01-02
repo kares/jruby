@@ -121,7 +121,7 @@ abstract class DateUtils {
      */
     static long commercial_to_jd(int y, int w, int d, final long sg) {
         long j = find_fdoy(y, sg) + 3;
-        return (j - (((j - 1) + 1) % 7)) + 7 * (w - 1) + (d - 1);
+        return (j - (((j - 1) + 1) % 7)) + 7L * (w - 1) + (d - 1);
     }
 
     /**
@@ -150,7 +150,7 @@ abstract class DateUtils {
 
     private static long weeknum_to_jd(int y, int w, int d, int f, final long sg) {
         long a = find_fdoy(y, sg) + 6;
-        return (a - ((a - f) + 1) % 7 - 7) + 7 * w + d;
+        return (a - ((a - f) + 1) % 7 - 7) + 7L * w + d;
     }
 
     private static int[] jd_to_weeknum(long jd, int f, final long sg) {
@@ -171,7 +171,7 @@ abstract class DateUtils {
         else {
             j = find_ldom(y, m, sg) + 7;
         }
-        return (j - (((j - k) + 1) % 7)) + 7 * n;
+        return (j - (((j - k) + 1) % 7)) + 7L * n;
     }
 
     private static int[] jd_to_nth_kday(long jd, final long sg) {
@@ -349,7 +349,7 @@ abstract class DateUtils {
         if (d < 0) d += 8;
 
         if (w < 0) {
-            int[] ny_nw_nd = jd_to_commercial(commercial_to_jd(y + 1, 1, 1, sg) + w * 7, sg);
+            int[] ny_nw_nd = jd_to_commercial(commercial_to_jd(y + 1, 1, 1, sg) + w * 7L, sg);
             if (y != ny_nw_nd[0]) return null;
             w = ny_nw_nd[1];
         }
@@ -365,7 +365,7 @@ abstract class DateUtils {
         if (d < 0) d += 7;
 
         if (w < 0) {
-            int[] ny_nw_nd = jd_to_weeknum(weeknum_to_jd(y + 1, 1, f, f, sg) + w * 7, f, sg);
+            int[] ny_nw_nd = jd_to_weeknum(weeknum_to_jd(y + 1, 1, f, f, sg) + w * 7L, f, sg);
             if (y != ny_nw_nd[0]) return null;
             w = ny_nw_nd[1];
         }
@@ -385,7 +385,7 @@ abstract class DateUtils {
             int val = (y * 12 + m);
             int ny = val / 12, nm = val % 12;
             nm = (nm + 1) / 1;
-            int [] ny_nm_nn_nk = jd_to_nth_kday(nth_kday_to_jd(ny, nm, 1, k, sg) + n * 7, sg);
+            int [] ny_nm_nn_nk = jd_to_nth_kday(nth_kday_to_jd(ny, nm, 1, k, sg) + n * 7L, sg);
             if (y != ny_nm_nn_nk[0] || m != ny_nm_nn_nk[1]) return null;
             n = ny_nm_nn_nk[2];
         }

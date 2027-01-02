@@ -142,16 +142,12 @@ public class RubyStringBuilder {
             }
 
             // FIXME: Can't use Encoding.isAscii because it does not treat int as unsigned 32-bit
-            if ((enc == resultEnc && enc.isPrint(c)) || (asciiCompat && (c < 128 && c > 0) && enc.isPrint(c))) {
-                continue;
-            } else {
-
+            if (!((enc == resultEnc && enc.isPrint(c)) || (asciiCompat && (c < 128 && c > 0) && enc.isPrint(c)))) {
                 if (p - n > prev) result.cat(bytes, prev, p - n - prev);
                 String format =  StringSupport.escapedCharFormat(c, isUnicode);
                 if (!format.equals("%c")) needsQuotes = true;
                 Sprintf.sprintf(runtime, result.getByteList() ,format, (c & 0xFFFFFFFFL));
                 prev = p;
-                continue;
             }
         }
 

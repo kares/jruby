@@ -27,6 +27,9 @@
 
 package org.jruby.util;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+
 import org.jruby.util.RubyDateFormatter.FieldType;
 
 /**
@@ -85,14 +88,14 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
         for (int i = 0; i < flags.length(); i++) {
             switch (flags.charAt(i)) {
                 case '^':
-                    sequence = sequence.toString().toUpperCase();
+                    sequence = sequence.toString().toUpperCase(Locale.ROOT);
                     break;
                 case '#': // change case
                     char last = sequence.charAt(sequence.length() - 1);
                     if (Character.isLowerCase(last)) {
-                        sequence = sequence.toString().toUpperCase();
+                        sequence = sequence.toString().toUpperCase(Locale.ROOT);
                     } else {
-                        sequence = sequence.toString().toLowerCase();
+                        sequence = sequence.toString().toLowerCase(Locale.ROOT);
                     }
                     break;
             }
@@ -102,7 +105,7 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
         if (sequence instanceof ByteList) {
             out.append((ByteList) sequence);
         } else {
-            out.append(sequence.toString().getBytes());
+            out.append(sequence.toString().getBytes(StandardCharsets.UTF_8));
         }
     }
 
@@ -158,30 +161,30 @@ public class RubyTimeOutputFormatter extends RubyDateFormatter.Token {
     static void formatSignedNumber(ByteList out, long value, long second, int width, char padder) {
         if (padder == '0') {
             if (value == 0) {
-                out.append(value == 0 && second < 0 ? '-' : '+'); // -0 needs to be -0
+                out.append(second < 0 ? '-' : '+'); // -0 needs to be -0
                 padding(out, 0, width - 1, padder);
             } else if (value > 0) {
                 String num = Long.toString(value);
                 out.append('+');
                 padding(out, num.length(), width - 1, padder);
-                out.append(num.getBytes());
+                out.append(num.getBytes(StandardCharsets.UTF_8));
             } else {
                 String num = Long.toString(-value);
                 out.append('-');
                 padding(out, num.length(), width - 1, padder);
-                out.append(num.getBytes());
+                out.append(num.getBytes(StandardCharsets.UTF_8));
             }
         } else {
             String num = Long.toString(value);
             if (value == 0) {
-                out.append(value == 0 && second < 0 ? '-' : '+'); // -0 needs to be -0
+                out.append(second < 0 ? '-' : '+'); // -0 needs to be -0
             } else if (value > 0) {
                 padding(out, num.length(), width - 1, padder);
                 out.append('+');
             } else {
                 padding(out, num.length(), width, padder);
             }
-            out.append(num.getBytes());
+            out.append(num.getBytes(StandardCharsets.UTF_8));
         }
     }
 

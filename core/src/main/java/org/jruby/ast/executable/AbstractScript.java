@@ -22,6 +22,7 @@ import org.jruby.runtime.ThreadContext;
 import org.jruby.runtime.builtin.IRubyObject;
 import org.jruby.util.ByteList;
 
+import java.nio.charset.StandardCharsets;
 import java.math.BigInteger;
 
 public abstract class AbstractScript implements Script {
@@ -356,7 +357,7 @@ public abstract class AbstractScript implements Script {
     }
 
     public void setEncoding(int index, String encStr) {
-        runtimeCache.encodings[index] = EncodingDB.getEncodings().get(encStr.getBytes()).getEncoding();
+        runtimeCache.encodings[index] = EncodingDB.getEncodings().get(encStr.getBytes(StandardCharsets.UTF_8)).getEncoding();
     }
 
     public static CallSite[] setCallSite(CallSite[] callSites, int index, String name) {

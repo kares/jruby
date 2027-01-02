@@ -211,7 +211,7 @@ public class RubyTime extends RubyObject {
         }
 
         if (zone.length() == 3) {
-            switch (zone.toUpperCase()) {
+            switch (zone.toUpperCase(Locale.ROOT)) {
                 // joda-time disallows use of three-letter time zone IDs.
                 // Since MRI accepts these values, we need to translate them.
                 case "MET": zone = "CET"; break;
@@ -1066,7 +1066,7 @@ public class RubyTime extends RubyObject {
      */
     @JRubyMethod(name = {"usec", "tv_usec"})
     public RubyInteger usec(ThreadContext context) {
-        return asFixnum(context, dt.getMillisOfSecond() * 1000 + getUSec());
+        return asFixnum(context, dt.getMillisOfSecond() * 1000L + getUSec());
     }
 
     @Deprecated(since = "10.0.0.0")
@@ -1100,7 +1100,7 @@ public class RubyTime extends RubyObject {
         long millis = getTimeInMillis();
         millis = ( millis - (millis % 1000) ) + (micros / 1000);
         dt = dt.withMillis(millis);
-        nsec = (micros % 1000) * 1000;
+        nsec = (micros % 1000) * 1000L;
     }
 
     /**
@@ -1254,7 +1254,7 @@ public class RubyTime extends RubyObject {
 
     @JRubyMethod
     public RubyNumeric subsec(final ThreadContext context) {
-        long nanosec = dt.getMillisOfSecond() * 1_000_000 + this.nsec;
+        long nanosec = dt.getMillisOfSecond() * 1_000_000L + this.nsec;
 
         RubyNumeric subsec = (RubyNumeric) RubyRational.newRationalCanonicalize(context, nanosec, TIME_SCALE);
         return subsec.isZero(context) ? asFixnum(context, 0) : subsec;

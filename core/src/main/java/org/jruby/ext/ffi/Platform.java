@@ -103,7 +103,7 @@ public class Platform {
     }
 
     private static final OS_TYPE determineOS() {
-        String osName = System.getProperty("os.name").split(" ")[0];
+        String osName = System.getProperty("os.name").split(" ", 2)[0];
         if (startsWithIgnoreCase(osName, "mac") || startsWithIgnoreCase(osName, "darwin")) {
             return OS_TYPE.DARWIN;
         } else if (startsWithIgnoreCase(osName, "sunos") || startsWithIgnoreCase(osName, "solaris")) {
