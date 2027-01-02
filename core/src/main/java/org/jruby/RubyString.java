@@ -1470,7 +1470,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
 
     @JRubyMethod(name = "+@") // +'foo' returns modifiable string
     public final IRubyObject plus_at(ThreadContext context) {
-        return isFrozen() | isChilled() ? this.dup() : this;
+        return isFrozen() || isChilled() ? this.dup() : this;
     }
 
     @Deprecated(since = "10.0.0.0")
@@ -2171,7 +2171,7 @@ public class RubyString extends RubyObject implements CharSequence, EncodingCapa
             }
             s++;
         }
-        return downcaseSingle(bytes, s, end) | modified;
+        return downcaseSingle(bytes, s, end) || modified;
     }
 
     @CRuby(value = "rb_str_upcase", file = "string.c")

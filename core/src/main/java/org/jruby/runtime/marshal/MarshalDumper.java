@@ -231,7 +231,7 @@ public class MarshalDumper {
 
     private Map<String, VariableAccessor> checkVariables(IRubyObject value, boolean shouldMarshalEncoding, boolean shouldMarshalRuby2Keywords) {
         currentValue = value;
-        doVariables = shouldMarshalEncoding | shouldMarshalRuby2Keywords;
+        doVariables = shouldMarshalEncoding || shouldMarshalRuby2Keywords;
         variableCount = 0;
 
         // check if any variables are set and collect size

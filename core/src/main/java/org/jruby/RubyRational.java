@@ -430,7 +430,7 @@ public class RubyRational extends RubyNumeric {
         } else if (a2 instanceof RubyString) {
             a2 = str_to_r_strict(context, (RubyString) a2, raise);
             if (!raise && a2.isNil()) return a2;
-        } else if (!a2.isNil() & a2 instanceof RubyObject && !a2.respondsTo("to_r")) {
+        } else if (!a2.isNil() && a2 instanceof RubyObject && !a2.respondsTo("to_r")) {
             try {
                 IRubyObject tmp = checkToInteger(context, a2);
                 if (!tmp.isNil()) {
