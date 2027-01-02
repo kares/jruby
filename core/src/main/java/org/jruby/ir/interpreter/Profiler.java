@@ -30,10 +30,6 @@ public class Profiler {
             this.call  = cs.call;
             this.count = 0;
         }
-
-        public int hashCode() {
-            return (int)this.call.callSiteId;
-        }
     }
 
     private static class CallSiteProfile {
