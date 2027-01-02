@@ -589,7 +589,7 @@ public class Numeric {
     }
 
     public static long i_ilog2(ThreadContext context, RubyInteger x) {
-        long q = (toInt(context, x.size(context)) - 8) * 8 + 1;
+        long q = (toInt(context, x.size(context)) - 8) * 8L + 1;
 
         if (q > 0) {
             x = x.op_rshift(context, q);
@@ -607,7 +607,7 @@ public class Numeric {
     }
 
     public static double ldexp(double f, long e) {
-        return f * Math.pow(2.0, e);
+        return f * Math.pow(2.0, (double) e);
     }
 
     public static double frexp(double mantissa, long[]e) {

@@ -309,7 +309,7 @@ public class RubyConverter extends RubyObject {
             if (outBytes.getRealSize() < outputByteoffset) throw argumentError(context, "output offset too big");
             if (outputBytesize < 0) throw argumentError(context, "negative bytesize");
 
-            long outputByteEnd = outputByteoffset + outputBytesize;
+            long outputByteEnd = (long) outputByteoffset + outputBytesize;
 
             // overflow check
             if (outputByteEnd > Integer.MAX_VALUE) throw argumentError(context, "output offset + bytesize too big");

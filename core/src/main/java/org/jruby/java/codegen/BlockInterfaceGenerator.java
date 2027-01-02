@@ -102,7 +102,7 @@ public final class BlockInterfaceGenerator {
     }
 
     private static String makeImplClassName(final Class<?> interfaceType) {
-        return "org.jruby.gen.BlockInterfaceImpl$" + interfaceType.getSimpleName() + Math.abs(interfaceType.hashCode());
+        return "org.jruby.gen.BlockInterfaceImpl$" + interfaceType.getSimpleName() + Math.abs((long) interfaceType.hashCode());
     }
 
     /**

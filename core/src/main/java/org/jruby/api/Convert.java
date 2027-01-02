@@ -489,7 +489,7 @@ public class Convert {
      * @return the Ruby Float
      */
     public static RubyFloat asFloat(ThreadContext context, long value) {
-        return RubyFloat.newFloat(context.runtime, value);
+        return RubyFloat.newFloat(context.runtime, (double) value);
     }
 
     // MRI: macro DBL2IVAL

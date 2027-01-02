@@ -947,7 +947,7 @@ public class RubyArrayNative<T extends IRubyObject> extends RubyArray<T> {
             throw indexError(context, "index " + index + " out of array");
         }
 
-        return eltOk((int) index);
+        return eltOk(index);
     }
 
    @CRuby(value = "rb_ary_fetch", file = "array.c")
@@ -962,7 +962,7 @@ public class RubyArrayNative<T extends IRubyObject> extends RubyArray<T> {
            return arg1;
        }
 
-       return eltOk((int) index);
+       return eltOk(index);
    }
 
     @CRuby(value = "rb_ary_to_ary", file = "array.c")
@@ -1105,7 +1105,7 @@ public class RubyArrayNative<T extends IRubyObject> extends RubyArray<T> {
     private void insert(ThreadContext context, long pos, IRubyObject val) {
         if (pos == -1) pos = realLength;
         else if (pos < 0) {
-            long minpos = -realLength - 1;
+            long minpos = -(long) realLength - 1;
             if (pos < minpos) throw indexError(context, "index " + pos + " too small for array; minimum: " + minpos);
             pos++;
         }
@@ -1355,7 +1355,7 @@ public class RubyArrayNative<T extends IRubyObject> extends RubyArray<T> {
         if (realLength == valuesLength) {
             if (realLength == Integer.MAX_VALUE) throw indexError(context, "index " + Integer.MAX_VALUE + " too big");
 
-            long newLength = valuesLength + (valuesLength >> 1);
+            long newLength = (long) valuesLength + (valuesLength >> 1);
             if (newLength > Integer.MAX_VALUE) {
                 newLength = Integer.MAX_VALUE;
             } else if (newLength < ARRAY_DEFAULT_SIZE) {
@@ -4028,7 +4028,7 @@ public class RubyArrayNative<T extends IRubyObject> extends RubyArray<T> {
             case 0:
                 return Create.newEmptyArray(context);
             case 1:
-                return realLength <= 0 ? Create.newEmptyArray(context) : Create.newArray(context, eltOk((int) rnds[0]));
+                return realLength <= 0 ? Create.newEmptyArray(context) : Create.newArray(context, eltOk(rnds[0]));
             case 2:
                 i = (int) rnds[0];
                 j = (int) rnds[1];

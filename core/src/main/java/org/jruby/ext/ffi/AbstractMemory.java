@@ -1953,7 +1953,7 @@ abstract public class AbstractMemory extends MemoryObject {
 
         var objArray = new IRubyObject[count];
         for (int i = 0; i < count; ++i) {
-            final MemoryIO mem = getMemoryIO().getMemoryIO(off + (i * POINTER_SIZE));
+            final MemoryIO mem = getMemoryIO().getMemoryIO(off + ((long) i * POINTER_SIZE));
             objArray[i] = mem != null && !mem.isNull() ? MemoryUtil.getTaintedString(context.runtime, mem, 0) : context.nil;
         }
 
@@ -2104,7 +2104,7 @@ abstract public class AbstractMemory extends MemoryObject {
 
         var objArray = new IRubyObject[count];
         for (int i = 0; i < count; ++i) {
-            objArray[i] = getPointer(runtime, off + i * POINTER_SIZE);
+            objArray[i] = getPointer(runtime, off + (long) i * POINTER_SIZE);
         }
 
         return Create.newArrayNoCopy(context, objArray);
@@ -2118,7 +2118,7 @@ abstract public class AbstractMemory extends MemoryObject {
 
         long off = getOffset(offset);
         for (int i = 0; i < count; ++i) {
-            putPointer(context, off + (i * POINTER_SIZE), arr.entry(i));
+            putPointer(context, off + ((long) i * POINTER_SIZE), arr.entry(i));
         }
         return this;
     }

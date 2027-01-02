@@ -928,7 +928,7 @@ public class RubyDate extends RubyObject {
     }
 
     public final long getJulianDayNumber() {
-        return DateTimeUtils.toJulianDayNumber(dt.getMillis() + off * 1000);
+        return DateTimeUtils.toJulianDayNumber(dt.getMillis() + off * 1000L);
     }
 
     @JRubyMethod(name = "julian?")
@@ -1592,7 +1592,7 @@ public class RubyDate extends RubyObject {
     public RubyString inspect(ThreadContext context) {
         int off = this.off;
         int s = (dt.getHourOfDay() * 60 + dt.getMinuteOfHour()) * 60 + dt.getSecondOfMinute() - off;
-        long ns = (dt.getMillisOfSecond() * 1_000_000) + (subMillisNum * 1_000_000) / subMillisDen;
+        long ns = (dt.getMillisOfSecond() * 1_000_000L) + (subMillisNum * 1_000_000L) / subMillisDen;
         ByteList str = new ByteList(54); // e.g. #<Date: 2018-01-15 ((2458134j,0s,0n),+0s,2299161j)>
         str.append('#').append('<');
         str.append(((RubyString) getMetaClass().to_s(context)).getByteList());

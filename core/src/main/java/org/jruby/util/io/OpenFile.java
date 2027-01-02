@@ -2783,7 +2783,7 @@ public class OpenFile implements Finalizable {
                             if (r == dpPtr.p - ds)
                                 break outer;
                             if (0 <= r) {
-                                ds += r;
+                                ds += (int) r;
                             }
                             if (waitWritable(context)) {
                                 if (fd == null)
@@ -3191,7 +3191,7 @@ public class OpenFile implements Finalizable {
             if (siz + (size - pos) > Integer.MAX_VALUE) {
                 throw runtime.newIOError("file too big for single read");
             }
-            siz += size - pos;
+            siz += (int) (size - pos);
         } else {
             siz += BUFSIZ;
         }

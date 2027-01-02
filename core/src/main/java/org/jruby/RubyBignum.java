@@ -254,7 +254,7 @@ public class RubyBignum extends RubyInteger implements SimpleHash {
         bigint = bigint.abs();
         int len = bigint.bitLength();
         if (len == 0) return 0d;
-        long exp = len + 1022; // 1023 (bias) - 1 (sign)
+        long exp = (long) len + 1022; // 1023 (bias) - 1 (sign)
         long frac = 0;
         if (exp > 0x7ff) exp = 0x7ff; // inf, frac = 0;
         else {
@@ -1283,7 +1283,7 @@ public class RubyBignum extends RubyInteger implements SimpleHash {
 
     @Override
     protected boolean int_round_zero_p(ThreadContext context, int ndigits) {
-        long bytes = value.bitLength() / 8 + 1;
+        long bytes = value.bitLength() / 8L + 1;
         return (-0.415241 * ndigits - 0.125 > bytes);
     }
 

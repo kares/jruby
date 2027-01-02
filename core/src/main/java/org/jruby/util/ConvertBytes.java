@@ -265,7 +265,7 @@ public class ConvertBytes {
         byte[] buf = new byte[32];
         int charPos = 32;
         int radix = 1 << shift;
-        long mask = radix - 1;
+        long mask = (long) radix - 1;
         do {
             buf[--charPos] = digitmap[(int)(i & mask)];
             i >>>= shift;
@@ -277,7 +277,7 @@ public class ConvertBytes {
         byte[] buf = new byte[64];
         int charPos = 64;
         int radix = 1 << shift;
-        long mask = radix - 1;
+        long mask = (long) radix - 1;
         do {
             buf[--charPos] = digitmap[(int)(i & mask)];
             i >>>= shift;

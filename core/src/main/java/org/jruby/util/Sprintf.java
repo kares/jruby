@@ -1952,7 +1952,7 @@ public class Sprintf {
 
     private static long getExponent(ThreadContext context, IRubyObject value) {
         if (value instanceof RubyBignum bignum) {
-            return bignum.getValue().abs().bitLength() - 1;
+            return bignum.getValue().abs().bitLength() - 1L;
         } else if (value instanceof RubyFixnum fixnum) {
             long lval = fixnum.getValue();
             return lval == Long.MIN_VALUE ? 63 : 63 - Long.numberOfLeadingZeros(Math.abs(lval));

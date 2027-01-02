@@ -1286,7 +1286,7 @@ public final class StructLayout extends Type {
                 // Clear any elements that will not be filled by the array
                 if (count < arrayType.length()) {
                     memory.getMemoryIO().setMemory(m.offset + (count * arrayType.getComponentType().getNativeSize()),
-                            (arrayType.length() - count) * arrayType.getComponentType().getNativeSize(), (byte) 0);
+                            (long) (arrayType.length() - count) * arrayType.getComponentType().getNativeSize(), (byte) 0);
                 }
                 
                 for (int i = 0; i < count; ++i) {

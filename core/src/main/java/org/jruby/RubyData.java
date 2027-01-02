@@ -173,7 +173,7 @@ public class RubyData {
         for (int i = 0; i < accessors.length; i++) {
             h = (h << 1) | (h < 0 ? 1 : 0);
             IRubyObject hash = context.safeRecurse(RubyData::hashData, selfObj, (IRubyObject) accessors[i].get(selfObj), "hash", true);
-            h ^= toLong(context, hash);
+            h ^= (int) toLong(context, hash);
         }
 
         return asFixnum(context, h);

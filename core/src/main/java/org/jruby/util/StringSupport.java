@@ -519,7 +519,7 @@ public final class StringSupport {
 
     public static long strLengthWithCodeRange(Encoding enc, byte[]bytes, int p, int end) {
         if (enc.isFixedWidth()) {
-            return (end - p + enc.minLength() - 1) / enc.minLength();
+            return ((long) end - p + enc.minLength() - 1) / enc.minLength();
         } else if (enc.isAsciiCompatible()) {
             return strLengthWithCodeRangeAsciiCompatible(enc, bytes, p, end);
         } else {

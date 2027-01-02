@@ -616,7 +616,7 @@ public class EncodingUtils {
         do {
             int dlen = dst.getRealSize();
             if ((dst.getUnsafeBytes().length - dst.getBegin()) - dlen < length + maxOutput) {
-                long newCapa = dlen + length + maxOutput;
+                long newCapa = (long) dlen + length + maxOutput;
                 if (Integer.MAX_VALUE < newCapa) {
                     throw argumentError(context, "too long string");
                 }

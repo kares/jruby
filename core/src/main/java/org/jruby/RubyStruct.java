@@ -175,7 +175,7 @@ public class RubyStruct extends RubyObject {
             IRubyObject hash = context.safeRecurse(
                     (ctx, runtime1, obj, recur) -> recur ? asFixnum(ctx, 0) : invokedynamic(ctx, obj, HASH),
                     context.runtime, values[i], "hash", true);
-            h ^= toLong(context, hash);
+            h ^= (int) toLong(context, hash);
         }
 
         return asFixnum(context, h);

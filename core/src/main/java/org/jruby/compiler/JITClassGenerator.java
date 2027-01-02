@@ -56,7 +56,7 @@ public class JITClassGenerator {
             // at class level rather than at our runtime level. This makes it impossible to share jitted bytecode
             // across runtimes.
 
-            digestString = key + Math.abs(ruby.hashCode());
+            digestString = key + Math.abs((long) ruby.hashCode());
         } else {
             digestString = key;
         }

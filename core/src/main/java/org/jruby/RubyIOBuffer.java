@@ -2321,7 +2321,7 @@ public class RubyIOBuffer extends RubyObject {
     private static long swapAsInt(long l) {
         int s = (int) l;
 
-        return (s >>> 16) | (int) (s << 16);
+        return (long) ((s >>> 16) | (s << 16));
     }
 
     private static long swapAsLong(long l) {

@@ -1455,7 +1455,7 @@ public class RubyBigDecimal extends RubyNumeric implements SimpleHash {
             int compRem = shiftLeftOneBit(quotAndRem[1]).compareTo(divScaled);
             // quot := quot * 10 + r;     with 'r' in {-6,-5,-4, 0,+4,+5,+6}
             integerQuot = integerQuot.multiply(BigInteger.TEN)
-                    .add(BigInteger.valueOf(quotAndRem[0].signum() * (5 + compRem)));
+                    .add(BigInteger.valueOf(quotAndRem[0].signum() * (5L + compRem)));
             newScale++;
         } // else BigDecimal() will scale 'down'
         return new BigDecimal(integerQuot, safeLongToInt(newScale), mc);

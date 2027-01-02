@@ -1018,8 +1018,8 @@ public class Pack {
         if (offset < 0) throw argumentError(context, "offset can't be negative");
         if (offset > 0) {
             if (offset > len) throw argumentError(context, "offset outside of string");
-            beg += offset;
-            len -= offset;
+            beg += (int) offset;
+            len -= (int) offset;
         }
 
 
