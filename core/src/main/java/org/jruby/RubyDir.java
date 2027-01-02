@@ -34,9 +34,10 @@ package org.jruby;
 
 import java.io.Closeable;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.nio.file.FileSystems;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Watchable;
 import java.util.ArrayList;
@@ -1107,12 +1108,8 @@ public class RubyDir extends RubyObject implements Closeable {
         } else {
             String passwd;
             try {
-                FileInputStream stream = new FileInputStream("/etc/passwd");
-                int readBytes = stream.available();
-                byte[] bytes = new byte[readBytes];
-                readBytes = stream.read(bytes);
-                stream.close();
-                passwd = new String(bytes, 0, readBytes);
+                Charset fsCharset = encodingService(context).charsetForEncoding(context.runtime.getDefaultFilesystemEncoding());
+                passwd = Files.readString(Path.of("/etc/passwd"), fsCharset);
             } catch (IOException ioe) {
                 return context.nil;
             }
