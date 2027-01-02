@@ -33,7 +33,6 @@
 package org.jruby.ast;
 
 import java.util.List;
-import java.util.Objects;
 
 import org.jruby.Ruby;
 import org.jruby.ast.types.ILiteralNode;
@@ -95,7 +94,7 @@ public class FixnumNode extends NumericNode implements ILiteralNode, SideEffectF
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Long.hashCode(value);
     }
 
     @Override

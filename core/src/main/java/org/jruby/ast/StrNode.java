@@ -116,7 +116,7 @@ public class StrNode extends Node implements ILiteralNode, LiteralValue, SideEff
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Objects.hashCode(value);
     }
 
     /**

@@ -33,7 +33,6 @@
 package org.jruby.ast;
 
 import java.util.List;
-import java.util.Objects;
 
 import org.jruby.Ruby;
 import org.jruby.ast.types.ILiteralNode;
@@ -82,7 +81,7 @@ public class FloatNode extends NumericNode implements ILiteralNode, LiteralValue
 
     @Override
     public int hashCode() {
-        return Objects.hash(value);
+        return Double.hashCode(value);
     }
 
     /**
